@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What the City Takes from the Sky</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Questrial&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/story.css">
+</head>
+<body>
+<!-- 0 · HOOK: driving into New York under the same patch of sky (Orion, Taurus, Gemini) -->
+<section id="hook" aria-label="Opening: the night sky dims as you scroll">
+  <div class="stage">
+    <canvas class="sky" id="hookSky" aria-hidden="true"></canvas>
+    <div class="title" id="hookTitle">
+      <div class="kicker">A data story about light pollution · 2010–2025</div>
+      <h1>What the City Takes from the Sky</h1>
+      <p>When was the last time you saw a sky full of stars?</p>
+    </div>
+    <div class="scale" aria-hidden="true">Star size = brightness
+      <span><i style="width:8px;height:8px"></i>0</span><span><i style="width:6px;height:6px"></i>2</span><span><i style="width:4px;height:4px"></i>4</span><span><i style="width:2px;height:2px"></i>6</span>
+    </div>
+    <div class="hint">SCROLL ↓</div>
+  </div>
+</section>
+
+<!-- 00 · HISTORY OF THE STARS (horizontal, pinned) -->
+<section class="hist" id="history" aria-label="History of the stars" tabindex="-1">
+  <div class="hstage">
+    <canvas id="histSky" aria-hidden="true"></canvas>
+    <div class="hlab"><div class="kicker">Why the sky matters to us: a history</div></div>
+    <div class="htrack" id="hTrack"></div>
+    <div class="hplace" id="hPlace"></div>
+    <div class="hctl"><button class="btn" id="hPrev" aria-label="Previous">←</button><button class="btn amber" id="hPlay">▶ Play</button><button class="btn" id="hNext" aria-label="Next">→</button><button class="btn then" id="hThen" hidden>Then and now ↻</button></div>
+    <div class="hflip" id="hFlip" aria-hidden="true"><div class="hflipin"><div id="heritage"></div></div></div>
+    <div class="hnav" id="hNav"></div>
+  </div>
+</section>
+
+
+<!-- 1 · THE PROBLEM, THESIS, GOAL AND QUESTIONS -->
+<section class="band" id="problem">
+  <div class="wrap">
+    <div class="kicker">The problem</div>
+    <h2>We are losing the night sky</h2>
+    <div class="grid2" style="margin-top:40px">
+      <div>
+        <div class="stat">9.6%</div>
+        <p class="lede">brighter every year. Between 2011 and 2022, more than 51,000 Globe at Night reports showed the night sky brightening by 9.6% a year. A child born where 250 stars are visible would see about 100 by age 18.</p>
+        <p class="note">Kyba, Altıntaş, Walker &amp; Newhouse, <i>Science</i> (2023).</p>
+        <div class="thesis">City light doesn’t stay in the city. It takes the stars from the suburbs and the countryside too. But unlike most pollution, it can be switched off.</div>
+      </div>
+      <div>
+        <h3 class="amber" style="margin-bottom:6px">The goal</h3>
+        <p>Show, with 16 years of citizen-science data, how much of the night sky city light takes away around New York, Chicago, Los Angeles and Phoenix, and what can be done to give it back.</p>
+        <ol class="questions">
+          <li><div><b>Light pollution: how far do we need to go to see the stars?</b><span>Sky quality from each city center out to 150 km.</span></div></li>
+          <li><div><b>How is the sky changing?</b><span>Urban, suburban and rural · four cities · 2010–2025.</span></div></li>
+          <li><div><b>What do people actually see?</b><span>Their own words: 2,251 comments.</span></div></li>
+          <li><div><b>Why is it important?</b><span>Wildlife, health, science, money and climate.</span></div></li>
+          <li><div><b>What can be done?</b><span>Color, direction and amount of light, and a city that did it.</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · METHODOLOGY -->
+<section class="band" id="method">
+  <div class="wrap">
+    <div class="kicker">Methodology</div>
+    <h2>How do you measure a sky?</h2>
+    <div class="steps">
+      <div><b>1 · Go out after dark</b><p>About an hour after sunset, on a night without the Moon. Let your eyes adjust.</p></div>
+      <div><b>2 · Find the constellation</b><p>Each campaign picks one easy constellation: Orion in winter.</p></div>
+      <div><b>3 · Match one of 7 charts</b><p>Volunteers pick the chart that looks most like their sky: chart 1 shows only the brightest stars, chart 7 the faintest.</p></div>
+      <div><b>4 · That is the limiting magnitude</b><p>1–7: the faintest star you can see. Higher = darker sky = more stars. We draw the real stars brighter than that limit.</p></div>
+    </div>
+    <h3 class="sub" style="margin-top:0">The 7 skies volunteers choose from</h3>
+    <div class="magscale" id="magscale" aria-label="The same patch of sky at limiting magnitude 1 to 7"></div>
+    <p class="note" style="margin-top:14px">The same patch of real sky (Orion and Taurus) at each step of the Globe at Night scale. Number below = stars visible over the whole sky at that limit, from the star catalog.</p>
+    <div class="flip" id="dataFlip">
+      <div class="face front">
+        <div class="fliphead"><h3>How we built the dataset</h3><button class="btn" data-flip="dataFlip">How we averaged it ↻</button></div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="face back">
+        <div class="fliphead"><h3>How we averaged it</h3><button class="btn" data-flip="dataFlip">Back to the dataset ↻</button></div>
+        <p class="lede" style="font-size:19px">Every report is averaged by <b>observation site</b> first, then the sites are averaged, so a school group reporting 40 times from one spot counts once. Each value carries its number of sites.</p>
+        <p class="lede" style="font-size:19px">Thin data is shown, not hidden: <span class="amber">fewer than 10 sites = marked with a dashed amber edge and its n</span>; fewer than 3 = not drawn. Nothing is interpolated.</p>
+      </div>
+    </div>
+    <p class="note" style="margin-top:14px">Data: Globe at Night (NOIRLab) 2010 · 2015 · 2020 · 2025 · HUD Urbanization Perceptions Small Area Index · U.S. Census Gazetteer · star catalog: XHIP / Hipparcos via d3-celestial.</p>
+  </div>
+</section>
+
+<!-- 3 · NOT EVERY PLACE IS EQUAL -->
+<section class="band" id="types">
+  <div class="wrap">
+    <div class="kicker">Urban · suburban · rural</div>
+    <h2>Not every place is equal</h2>
+    <p class="lede" style="margin-top:18px">We don’t draw the lines ourselves. HUD’s Urbanization Perceptions Small Area Index classifies every census tract by how its residents describe it (urban, suburban or rural), from the 2017 American Housing Survey. Each observation takes the category of its tract.</p>
+    <div class="types" id="typeSkies"></div>
+    <p class="note" style="margin-top:14px">Skies drawn at each type’s 2010 average (all four metros, within 100 km). The index reflects how people perceive their area, not a density cutoff.</p>
+  </div>
+</section>
+
+<!-- 04 · HOW FAR -->
+<section class="band lab" id="howfar">
+  <div class="wrap">
+    <div class="kicker">Q1 · Light pollution: how far do we need to go to see the stars?</div>
+    <h2>How far do we need to go?</h2>
+    <p class="lede">Four cities, one start line. Each arm leaves its city center and drives out through our distance bands until the sky reaches <b>magnitude 3.5</b>: dark enough to see all seven stars of the Big Dipper.</p>
+    <div class="far">
+      <div class="farstage"><canvas id="farCanvas" aria-label="Four arms leave a city center; each arm is shaded by the average sky in each distance band"></canvas>
+        <button class="btn" id="farPlay">▶ Play</button></div>
+      <div>
+        <table class="tbl" id="farTable">
+          <thead><tr><th>City</th><th>Stars return</th><th>Sky there</th><th>Sites</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note" style="margin-top:18px">Arm colour = average sky in each band (0–10, 10–25, 25–50, 50–100, 100–150 km), site averages, all years. Dots = stars visible at that sky, from the star catalog. The arm stops at the middle of the first band that reaches 3.5. Dashed = fewer than 10 sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · EVOLUTION -->
+<section class="band lab" id="evolution">
+  <div class="wrap">
+    <div class="kicker">Q2 · How is the sky changing?</div>
+    <h2>Evolution of the night sky</h2>
+    <div class="menu" role="tablist">
+      <button class="btn on" data-view="type" role="tab">By type of place</button>
+      <button class="btn" data-view="city" role="tab">By city</button>
+    </div>
+
+    <div class="view" id="evoType">
+      <p class="lede">Urban, suburban and rural skies within 100 km of the four cities. Drag the line through the years.</p>
+      <div class="evoyears" id="evoYears"></div>
+      <div class="evostack" id="evoStack"><div class="evohandle" id="evoHandle"><span></span></div></div>
+      <input type="range" id="evoRange" min="0" max="3" step="1" value="0" class="sr" aria-label="Year">
+      <div class="evodata" id="evoTypeData" hidden></div>
+      <div class="row-btns"><button class="btn amber" data-show="evoTypeData">Show data</button></div>
+      <p class="note">Rural sites are few and mostly around Phoenix (47 of 78 rural sites). Dashed amber edge = fewer than 10 sites.</p>
+    </div>
+
+    <div class="view" id="evoCity" hidden>
+      <p class="lede">The sky within 50 km of each city center, in every Globe at Night year we use.</p>
+      <div class="evogrid" id="evoGrid"></div>
+      <div class="evodata" id="evoCityData" hidden></div>
+      <div class="row-btns"><button class="btn amber" data-show="evoCityData">Show data</button></div>
+      <p class="note">Same generic skyline in every cell for now. Dashed amber edge = fewer than 10 sites.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · FURTHER FROM THE CITY -->
+<section class="band lab" id="further">
+  <div class="wrap">
+    <div class="kicker">Q1 + Q3 · The drive out, in people’s own words</div>
+    <h2>Further from the city</h2>
+    <div class="menu" id="furtherMenu"></div>
+  </div>
+  <div class="furtherstage">
+    <canvas id="furtherSky" aria-label="Sky at the chosen distance from the city"></canvas>
+    <div class="readout" id="furtherRead"></div>
+    <blockquote class="quote" id="furtherQuote"></blockquote>
+  </div>
+  <div class="wrap">
+    <div class="slider"><button class="btn" id="furtherPlay">▶ Drive out</button>
+      <input type="range" id="furtherRange" min="0" max="150" step="1" value="0" aria-label="Distance from the city center, km">
+      <div class="ticks"><span>0 km</span><span>10</span><span>25</span><span>50</span><span>100</span><span>150 km</span></div></div>
+    <p class="note">Sky = average of each distance band (site averages, all years). Quotes: real Globe at Night comments from clear nights, nearest to the chosen distance.</p>
+  </div>
+</section>
+
+<!-- 07 · WHAT YOU WANT TO SEE -->
+<section class="band lab" id="see">
+  <div class="wrap">
+    <div class="kicker">Q3 · What do people actually see?</div>
+    <h2>Tell me what you want to see, and I’ll tell you where you need to be</h2>
+    <div class="menu" id="seeMenu"></div>
+    <div class="see">
+      <canvas id="seeSky" aria-label="The sky needed to see the chosen object"></canvas>
+      <div id="seeInfo"></div>
+    </div>
+    <p class="note">Sky needed: star magnitudes from the catalog and the Bortle Dark-Sky Scale (Sky &amp; Telescope, 2001), approximate. Where: our distance bands (site averages, all years). Quotes: real Globe at Night comments.</p>
+  </div>
+</section>
+
+<!-- 08 · WHY IT MATTERS -->
+<section class="band lab" id="why">
+  <div class="wrap">
+    <div class="kicker">Q4 · Why is it important?</div>
+    <h2>What we lose with the night</h2>
+    <p class="lede">One night, one coast, one city. Each amber point is something the same light reaches.</p>
+  </div>
+  <div class="scene" id="whyScene">
+    <canvas id="whyCanvas" aria-label="A city at night by the sea: birds around a lit tower, hatchlings on the beach, a bedroom window, an observatory on a hill"></canvas>
+    <div id="whyDots"></div>
+    <aside class="whycard" id="whyCard" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- 09 · WHAT CITIES DID -->
+<section class="band lab" id="cities">
+  <div class="wrap">
+    <div class="kicker">Context, not cause</div>
+    <h2>What did cities do with their lights?</h2>
+    <p class="lede">All four cities switched their streetlights to LED during our years. Below each program: our sky within 50 km in each Globe at Night year.</p>
+    <div id="ledChart"></div>
+    <p class="note">LEDs save energy, but bright white LEDs scatter more blue light into the sky. And streetlights are only part of the picture: in Tucson they were about 13% of the light seen from space after midnight; signs, buildings and homes made the rest (Kyba et al. 2021). Sources: LA Bureau of Street Lighting; NYC Mayor’s Office (2013), amNY (2017); City of Chicago (2017, 2022); City of Phoenix via Patch (2020).</p>
+  </div>
+</section>
+
+<!-- 10 · SOLUTIONS -->
+<section class="band lab" id="solutions">
+  <div class="wrap">
+    <div class="kicker">Q5 · What can be done?</div>
+    <h2>Three ways to give the sky back</h2>
+    <div class="sol">
+      <canvas id="solCanvas" aria-label="A street with three lamps; the sky above changes with the light"></canvas>
+      <div class="solctl">
+        <div class="ctl"><h3>1 · Color</h3><p>Warmer light scatters less in the sky.</p>
+          <input type="range" id="solK" min="2200" max="5000" step="100" value="4000" aria-label="Colour temperature"><div class="val" id="solKv"></div></div>
+        <div class="ctl"><h3>2 · Direction</h3><p>Light only the ground.</p>
+          <div class="seg" id="solDir"><button data-v="1">Unshielded</button><button data-v="0.45">Partly</button><button data-v="0.12">Full cutoff</button></div></div>
+        <div class="ctl"><h3>3 · Intensity</h3><p>Dim it, or switch it off when no one is there.</p>
+          <input type="range" id="solI" min="0" max="100" step="1" value="100" aria-label="Intensity"><div class="val" id="solIv"></div></div>
+        <div class="solread" id="solRead"></div>
+        <div class="solflag" id="solFlag" hidden>Lights off. One city wrote this into law → <a href="#flagstaff">Flagstaff</a></div>
+      </div>
+    </div>
+    <p class="note">Illustrative model, not measured: the sky responds to how much light goes up, and how blue it is. Health guidance: ≤3000K (American Medical Association, 2016). Shielding: DarkSky International.</p>
+  </div>
+</section>
+
+<!-- 11 · FLAGSTAFF -->
+<section class="band lab" id="flagstaff">
+  <div class="wrap">
+    <div class="kicker">Q5 · Proof it works</div>
+    <h2>Flagstaff: the city that kept its stars</h2>
+    <div class="timeline" id="flagTimeline"></div>
+    <h3 class="sub">Downtown skies, our data</h3>
+    <div class="cores" id="flagCores"></div>
+    <div class="grid2" style="margin-top:40px">
+      <div id="flagYears"></div>
+      <p class="note">Caveat: Flagstaff is a small city (~77,000 people) next to a national forest; its downtown is not a Manhattan. What it shows is that a city with rules keeps a sky the big four lose within 10 km. Sources: Lowell Observatory; City of Flagstaff Zoning Code; DarkSky International (2001); Luginbuhl et al. (2009).</p>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · PROPOSALS -->
+<section class="band lab" id="proposals">
+  <div class="wrap">
+    <div class="kicker">Our proposals, city by city</div>
+    <h2>What each city could do</h2>
+    <div class="menu" id="propMenu"></div>
+    <div id="propBody"></div>
+    <p class="note">Distance strip = Globe at Night data. Before/after scenes are illustrative, not measured. Measures are our proposals; sources to add.</p>
+  </div>
+</section>
+
+<!-- 13 · CLOSING -->
+<section class="closing" id="closing" aria-label="Closing">
+  <canvas id="closingSky" aria-hidden="true"></canvas>
+  <div class="closetext"><h2>The stars are still there.<br>Light pollution just doesn’t let us see them.</h2>
+    <p>Same sky, same night. Only the light changes. And light, unlike most pollution, can be switched off.</p></div>
+</section>
+
+<!-- SOURCES -->
+<section class="band" id="sources">
+  <div class="wrap">
+    <div class="kicker">Data and sources</div>
+    <h2>Sources</h2>
+    <div class="srcgrid">
+      <div><h3>Our data</h3><ul>
+        <li>Globe at Night (NOIRLab), campaigns 2010, 2015, 2020, 2025: 3,207 clean naked-eye reports, 1,559 sites within 150 km of New York, Chicago, Los Angeles and Phoenix; 396 in Flagstaff.</li>
+        <li>HUD Urbanization Perceptions Small Area Index (2017 American Housing Survey).</li>
+        <li>U.S. Census Gazetteer (census tracts).</li>
+        <li>Stars: XHIP catalog (Anderson &amp; Francis 2012) via d3-celestial (Frohn 2015). Star counts come from the catalog.</li>
+        <li>Sky needed for each object: catalog magnitudes and the Bortle Dark-Sky Scale (Sky &amp; Telescope, 2001), approximate.</li></ul></div>
+      <div><h3>History of the stars</h3><ul>
+        <li>The Metropolitan Museum of Art, “Telling Time in Ancient Egypt”.</li>
+        <li>Hesiod, <i>Works and Days</i> 383–384, trans. H. G. Evelyn-White (1914).</li>
+        <li>Britannica, “Hipparchus” and “Almagest”.</li>
+        <li>Field Museum; University of Nebraska State Museum (Skidi Pawnee star chart).</li>
+        <li>Galileo, <i>Sidereus Nuncius</i> (1610).</li>
+        <li>Lowell Observatory, “Historic Research”.</li>
+        <li>Emlen, S. T. (1967), <i>The Auk</i> 84.</li>
+        <li>Polynesian Voyaging Society; PBS, <i>Wayfinders</i>.</li>
+        <li>Los Angeles Times (1994), as retold in later articles (anecdote).</li></ul></div>
+      <div><h3>Why it matters · what cities did</h3><ul>
+        <li>Kyba, Altıntaş, Walker &amp; Newhouse (2023), <i>Science</i>: 9.6% a year.</li>
+        <li>Falchi et al. (2016), <i>Science Advances</i>: world atlas of sky brightness.</li>
+        <li>Loss et al. (2014), <i>The Condor</i>; Horton et al. (2019), <i>Frontiers in Ecology and the Environment</i>.</li>
+        <li>American Medical Association, CSAPH Report 2-A-16 (2016).</li>
+        <li>DarkSky International, energy waste and CO₂.</li>
+        <li>Florida Fish and Wildlife Conservation Commission; U.S. National Park Service (sea turtles).</li>
+        <li>LA Bureau of Street Lighting; NYC Mayor’s Office (2013), amNY (2017); City of Chicago (2017, 2022); City of Phoenix via Patch (2020); Kyba et al. (2021).</li>
+        <li>Flagstaff: Lowell Observatory; City of Flagstaff Zoning Code; DarkSky International (2001); Luginbuhl et al. (2009).</li></ul></div>
+    </div>
+    <p class="note">Skylines and horizons: our own vector drawings. Before/after scenes and the solutions model are illustrative, not measured. City proposals are ours.</p>
+  </div>
+</section>
+
+<footer><div class="wrap">What the City Takes from the Sky · PGDV 5100 · Data: Globe at Night (NOIRLab), HUD UPSAI, U.S. Census Gazetteer · Stars: XHIP via d3-celestial.</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/sections.js"></script>
+<script type="module" src="js/history.js"></script>
+<script type="module" src="js/closing.js"></script>
+</body>
+</html>
