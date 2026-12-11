@@ -1,4 +1,4 @@
-# What the City Takes from the Sky
+# What the City Takes from the Sky .
 
 A scrolling data story about light pollution around **New York, Chicago, Los Angeles and Phoenix** (with **Flagstaff**, the first International Dark Sky City, as a counterpoint), built from citizen-science sky observations made between 2010 and 2025.
 
