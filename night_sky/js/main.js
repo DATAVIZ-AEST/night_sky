@@ -18,7 +18,7 @@ const KEY = ["Ori", "Tau", "Gem", "Aur", "CMa", "CMi", "Per", "Lep"], KEYN = ["O
     const W = s.w / s.dpr, H = s.h / s.dpr, cw = W * 0.14;
     const wg = s.ctx.createLinearGradient(0, (H - 70) * s.dpr, 0, s.h); wg.addColorStop(0, "rgba(10,12,30,.85)"); wg.addColorStop(1, "#05070F");
     s.ctx.fillStyle = wg; s.ctx.fillRect(0, (H - 70) * s.dpr, s.w, s.h);
-    drawCityDeep(s.ctx, s.dpr, "New York", (W - cw) / 2, H - 70, cw, { lights: 0.3, reflect: true, vScale: 0.6, L });
+    drawCityDeep(s.ctx, s.dpr, "New York", (W - cw) / 2, H - 70, cw, { lights: 0.3, reflect: true, vScale: 0.6, L, ctxScale: 1.5 });   // smaller frame: the statue stays in scale with the city
   };
   addEventListener("resize", paint); paint();
 }

@@ -34,7 +34,7 @@
     <div class="hlab"><div class="kicker">Why the sky matters to us: a history</div></div>
     <div class="htrack" id="hTrack"></div>
     <div class="hplace" id="hPlace"></div>
-    <div class="hctl"><button class="btn" id="hPrev" aria-label="Previous">←</button><button class="btn amber" id="hPlay">▶ Play</button><button class="btn" id="hNext" aria-label="Next">→</button><button class="btn then" id="hThen" hidden>Then and now ↻</button></div>
+    <div class="hctl"><button class="btn" id="hPrev" aria-label="Previous">←</button><button class="btn amber" id="hPlay" hidden>▶ Play</button><button class="btn" id="hNext" aria-label="Next">→</button><button class="btn then" id="hThen" hidden>Then and now ↻</button></div>
     <div class="hflip" id="hFlip" aria-hidden="true"><div class="hflipin"><div id="heritage"></div></div></div>
     <div class="hnav" id="hNav"></div>
   </div>
@@ -122,7 +122,7 @@
           <thead><tr><th>City</th><th>Stars return</th><th>Sky there</th><th>Sites</th></tr></thead>
           <tbody></tbody>
         </table>
-        <p class="note" style="margin-top:18px">Arm colour = average sky in each band (0–10, 10–25, 25–50, 50–100, 100–150 km), site averages, all years. Dots = stars visible at that sky, from the star catalog. The arm stops at the middle of the first band that reaches 3.5. Dashed = fewer than 10 sites.</p>
+        <p class="note" style="margin-top:18px">Arms are placed like a map (north up); each one averages every report at that distance around the city, in all directions, not along one road. Arm colour = average sky in each band (0–10, 10–25, 25–50, 50–100, 100–150 km), site averages, all years. Dots = stars visible at that sky, from the star catalog. The arm stops at the middle of the first band that reaches 3.5. Dashed = fewer than 10 sites.</p>
       </div>
     </div>
   </div>
@@ -206,17 +206,6 @@
   </div>
 </section>
 
-<!-- 09 · WHAT CITIES DID -->
-<section class="band lab" id="cities">
-  <div class="wrap">
-    <div class="kicker">Context, not cause</div>
-    <h2>What did cities do with their lights?</h2>
-    <p class="lede">All four cities switched their streetlights to LED during our years. Below each program: our sky within 50 km in each Globe at Night year.</p>
-    <div id="ledChart"></div>
-    <p class="note">LEDs save energy, but bright white LEDs scatter more blue light into the sky. And streetlights are only part of the picture: in Tucson they were about 13% of the light seen from space after midnight; signs, buildings and homes made the rest (Kyba et al. 2021). Sources: LA Bureau of Street Lighting; NYC Mayor’s Office (2013), amNY (2017); City of Chicago (2017, 2022); City of Phoenix via Patch (2020).</p>
-  </div>
-</section>
-
 <!-- 10 · SOLUTIONS -->
 <section class="band lab" id="solutions">
   <div class="wrap">
@@ -242,26 +231,40 @@
 <!-- 11 · FLAGSTAFF -->
 <section class="band lab" id="flagstaff">
   <div class="wrap">
-    <div class="kicker">Q5 · Proof it works</div>
-    <h2>Flagstaff: the city that kept its stars</h2>
-    <div class="timeline" id="flagTimeline"></div>
-    <h3 class="sub">Downtown skies, our data</h3>
-    <div class="cores" id="flagCores"></div>
-    <div class="grid2" style="margin-top:40px">
-      <div id="flagYears"></div>
-      <p class="note">Caveat: Flagstaff is a small city (~77,000 people) next to a national forest; its downtown is not a Manhattan. What it shows is that a city with rules keeps a sky the big four lose within 10 km. Sources: Lowell Observatory; City of Flagstaff Zoning Code; DarkSky International (2001); Luginbuhl et al. (2009).</p>
-    </div>
+    <div class="kicker">Q5 · A city that pushed back</div>
+    <h2>Flagstaff kept its stars. Keeping them is harder.</h2>
+    <p class="lede">In 1958 Flagstaff banned searchlights to protect Lowell Observatory. Six decades of lighting rules later, its downtown still has a sky that New York, Chicago, Los Angeles and Phoenix lose within 10 km of their centers. But its sky is slowly brightening too.</p>
+    <figure class="flagsky"><canvas id="flagSky"></canvas><figcaption id="flagSkyCap"></figcaption></figure>
+    <div id="flagChart" class="flagchart"></div>
+    <p class="note">Dots: downtown Flagstaff in the Globe at Night years with enough reports (other years have no data, and nothing is drawn between them). Gray band: downtown New York, Chicago, Los Angeles and Phoenix, 2010–2025 (Chicago and Los Angeles from fewer than 10 sites). Flagstaff is a small city (~77,000 people) next to a national forest, not a Manhattan. Rules slow the loss; they don’t stop it. Sources: City of Flagstaff; Luginbuhl et al. (2009); DarkSky International.</p>
   </div>
 </section>
 
-<!-- 12 · PROPOSALS -->
+<!-- 12 · PROPOSALS (for all four cities; what cities already did sits behind them) -->
 <section class="band lab" id="proposals">
   <div class="wrap">
-    <div class="kicker">Our proposals, city by city</div>
-    <h2>What each city could do</h2>
-    <div class="menu" id="propMenu"></div>
-    <div id="propBody"></div>
-    <p class="note">Distance strip = Globe at Night data. Before/after scenes are illustrative, not measured. Measures are our proposals; sources to add.</p>
+    <div class="fliphead" style="align-items:flex-end">
+      <div><div class="kicker">Our proposals</div><h2 id="propTitle">What every city could do</h2></div>
+      <button class="btn" id="propSwap">What cities already did ↻</button>
+    </div>
+    <div id="propFront">
+      <p class="lede">These measures apply to all four cities we studied. Each picture uses one city as an example, but none is specific to it: a plan for one city would need more local data than we have. Pick a measure, then drag the line to compare.</p>
+      <div class="pbtns" id="propBtns"></div>
+      <div class="psol">
+        <div class="pba" id="propBA" tabindex="0" aria-label="Before and after. Drag, or use the arrow keys, to compare.">
+          <canvas id="propBefore"></canvas><canvas id="propAfter"></canvas>
+          <div class="pdiv" id="propDiv"><span>‹ ›</span></div>
+          <label class="l">BEFORE</label><label class="r">AFTER</label>
+        </div>
+        <div class="ptext" id="propText"></div>
+      </div>
+      <p class="note">Before/after scenes are illustrative, not measured. The measures are our proposals.</p>
+    </div>
+    <div id="propBack" hidden>
+      <p class="lede">All four cities switched their streetlights to LED during our years. Below each program: our sky within 50 km in each Globe at Night year. This is context, not cause.</p>
+      <div id="ledChart"></div>
+      <p class="note">LEDs save energy, but bright white LEDs scatter more blue light into the sky. And streetlights are only part of the picture: in Tucson they were about 13% of the light seen from space after midnight; signs, buildings and homes made the rest (Kyba et al. 2021). Sources: LA Bureau of Street Lighting; NYC Mayor’s Office (2013), amNY (2017); City of Chicago (2017, 2022); City of Phoenix via Patch (2020).</p>
+    </div>
   </div>
 </section>
 
@@ -304,7 +307,7 @@
         <li>LA Bureau of Street Lighting; NYC Mayor’s Office (2013), amNY (2017); City of Chicago (2017, 2022); City of Phoenix via Patch (2020); Kyba et al. (2021).</li>
         <li>Flagstaff: Lowell Observatory; City of Flagstaff Zoning Code; DarkSky International (2001); Luginbuhl et al. (2009).</li></ul></div>
     </div>
-    <p class="note">Skylines and horizons: our own vector drawings. Before/after scenes and the solutions model are illustrative, not measured. City proposals are ours.</p>
+    <p class="note">Before/after scenes and the solutions model are illustrative, not measured. City proposals are ours.</p>
   </div>
 </section>
 

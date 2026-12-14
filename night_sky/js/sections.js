@@ -116,13 +116,13 @@ function tile(c, L, n, { city = "generic", lights = 0.5, center = [84, 4], fov =
       const ux = Math.cos(th), uy = Math.sin(th), side = Math.abs(ux) > 0.5, ext = !stop ? EXT : 0, [lx, ly] = [D(cx + ux * (rad(150) + ext)), D(cy + uy * (rad(150) + ext))];
       ctx.textAlign = side ? (ux > 0 ? "left" : "right") : "center";
       const ox = side ? (ux > 0 ? D(14) : -D(14)) : 0, oy = side ? -D(4) : uy < 0 ? -D(30) : D(22);
-      ctx.fillStyle = "#F4F1E8"; ctx.font = `${D(11)}px Michroma`; ctx.fillText(city.toUpperCase(), lx + ox, ly + oy);
-      ctx.font = `${D(13)}px Questrial`; ctx.fillStyle = reached ? "#E9A93A" : "#9AA0B8";
+      ctx.fillStyle = "#F4F1E8"; ctx.font = `${D(13)}px Michroma`; ctx.fillText(city.toUpperCase(), lx + ox, ly + oy);
+      ctx.font = `${D(15)}px Questrial`; ctx.fillStyle = reached ? "#E9A93A" : "#9AA0B8";
       ctx.fillText(reached ? `stars return ≈ ${stop.km} km` : done ? "not within 150 km" : `${Math.round(tip)} km`, lx + ox, ly + oy + D(18));
       tb.querySelector(`tr[data-c="${city}"]`).classList.toggle("on", !!(reached || done));
     }
     // instrument rings on top, faint
-    ctx.font = `${D(9)}px Michroma`; ctx.textAlign = "left";
+    ctx.font = `${D(11)}px Michroma`; ctx.textAlign = "left";
     for (const k of [10, 25, 50, 100, 150]) {
       ctx.strokeStyle = "rgba(200,212,255,.16)"; ctx.setLineDash([D(2), D(4)]); ctx.lineWidth = D(0.8);
       ctx.beginPath(); ctx.arc(D(cx), D(cy), D(rad(k)), 0, 2 * Math.PI); ctx.stroke();
@@ -133,7 +133,7 @@ function tile(c, L, n, { city = "generic", lights = 0.5, center = [84, 4], fov =
       ctx.strokeStyle = "rgba(244,241,232,.7)"; ctx.fillStyle = "rgba(244,241,232,.8)"; ctx.lineWidth = D(1.2);
       ctx.beginPath(); ctx.moveTo(D(nx), D(ny + 16)); ctx.lineTo(D(nx), D(ny - 8)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(D(nx - 4), D(ny - 2)); ctx.lineTo(D(nx), D(ny - 10)); ctx.lineTo(D(nx + 4), D(ny - 2)); ctx.fill();
-      ctx.font = `${D(10)}px Michroma`; ctx.textAlign = "center"; ctx.fillText("N", D(nx), D(ny - 16)); }
+      ctx.font = `${D(12)}px Michroma`; ctx.textAlign = "center"; ctx.fillText("N", D(nx), D(ny - 16)); }
     const g = ctx.createRadialGradient(D(cx), D(cy), 0, D(cx), D(cy), D(R * 0.22));
     g.addColorStop(0, "rgba(233,169,58,.75)"); g.addColorStop(0.4, "rgba(233,169,58,.18)"); g.addColorStop(1, "rgba(233,169,58,0)");
     ctx.fillStyle = g; ctx.beginPath(); ctx.arc(D(cx), D(cy), D(R * 0.22), 0, 2 * Math.PI); ctx.fill();
@@ -204,8 +204,8 @@ function tile(c, L, n, { city = "generic", lights = 0.5, center = [84, 4], fov =
     if (Math.abs(c.clientHeight - need) > 2) { c.style.height = need + "px"; return dotChart(c, vals); }
     vals.forEach((v, i) => {
       const x0 = i * colW + 10, yb = H - 34;
-      ctx.font = `${D(11)}px Michroma`; ctx.fillStyle = "#9AA0B8"; ctx.textAlign = "left"; ctx.fillText(YEARS[i], D(x0), D(H - 14));
-      if (!v || v.n < 3) { ctx.fillStyle = "#9AA0B8"; ctx.font = `${D(12)}px Questrial`; ctx.fillText(v ? `${v.n} site${v.n > 1 ? "s" : ""}, not drawn` : "no data", D(x0), D(yb - 6)); return; }
+      ctx.font = `${D(13)}px Michroma`; ctx.fillStyle = "#9AA0B8"; ctx.textAlign = "left"; ctx.fillText(YEARS[i], D(x0), D(H - 14));
+      if (!v || v.n < 3) { ctx.fillStyle = "#9AA0B8"; ctx.font = `${D(14)}px Questrial`; ctx.fillText(v ? `${v.n} site${v.n > 1 ? "s" : ""}, not drawn` : "no data", D(x0), D(yb - 6)); return; }
       const n = starsVisible(sky, v.mag), tot = Math.max(n, base), faded = thin(v.n);
       for (let k = 0; k < tot; k++) {
         const cx = x0 + (k % per) * sz + sz / 2, cy = yb - Math.floor(k / per) * sz - sz / 2;
@@ -214,7 +214,7 @@ function tile(c, L, n, { city = "generic", lights = 0.5, center = [84, 4], fov =
       }
       const top = yb - Math.ceil(tot / per) * sz - 8;
       ctx.font = `${D(15)}px Michroma`; ctx.fillStyle = faded ? "#E9A93A" : "#F4F1E8"; ctx.fillText(fmt(n), D(x0), D(top - 16));
-      ctx.font = `${D(11)}px Questrial`; ctx.fillStyle = faded ? "#E9A93A" : "#9AA0B8";
+      ctx.font = `${D(13)}px Questrial`; ctx.fillStyle = faded ? "#E9A93A" : "#9AA0B8";
       ctx.fillText(`mag ${v.mag.toFixed(2)} · ${v.n} sites${i && n < base ? ` · −${fmt(base - n)} since 2010` : ""}`, D(x0), D(top - 2));
     });
   }
@@ -283,7 +283,7 @@ function scrubHills(ctx, dpr, W, gy, h) {
         if (city === "Los Angeles") scrubHills(ctx, dpr, W, gy, 10 + 26 * far);       // dry hills, chaparral and a few oaks, not a forest
         else drawSil(ctx, dpr, city === "Phoenix" ? "desert" : "forest", 0, gy + 1, W, { lights: 0, height: 12 + 22 * far });
         ctx.restore(); } }
-    drawCityDeep(s.ctx, s.dpr, SKYLINE[city], (W - cw) / 2, gy, cw, { ctxAlpha: Math.max(0, Math.min(1, (near - 0.45) / 0.35)), lights: 0.25 + 0.75 * near, reflect: !!WATER[city], vScale: 0.6, L: L ?? 3 });
+    drawCityDeep(s.ctx, s.dpr, SKYLINE[city], (W - cw) / 2, gy, cw, { ctxScale: 1.4, ctxAlpha: Math.min(1, cw / (W * 0.12)), lights: 0.25 + 0.75 * near, reflect: !!WATER[city], vScale: 0.6, L: L ?? 3 });
     if (!WATER[city]) { s.ctx.fillStyle = "#05070F"; s.ctx.fillRect(0, gy * s.dpr, s.w, s.h); }
   }
   function update() {
@@ -349,10 +349,10 @@ function scrubHills(ctx, dpr, W, gy, h) {
         ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p[0], p[1], D(r), 0, 2 * Math.PI); ctx.fill();
         ctx.fillStyle = "rgba(230,235,255,.8)"; ctx.fillText(name, p[0] + D(10), p[1] + D(4));
       }
-      ctx.font = `${D(10)}px Questrial`; ctx.fillStyle = "rgba(154,160,184,.8)"; ctx.fillText("planet positions illustrative", D(12), h - D(14));
+      ctx.font = `${D(12)}px Questrial`; ctx.fillStyle = "rgba(154,160,184,.8)"; ctx.fillText("planet positions illustrative", D(12), h - D(14));
     }
     if (cur.k === "Big Dipper") { const p = proj([183.86, 57.03]); if (p) ctx.fillText("Megrez · 3.3", p[0] + D(8), p[1] - D(6)); }
-    if (cur.k === "Pleiades") { const p = proj([56.8, 24.1]); if (p) { const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], D(90)); g.addColorStop(0, "rgba(150,175,255,.16)"); g.addColorStop(1, "rgba(150,175,255,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); } ctx.fillStyle = "rgba(230,235,255,.75)"; ctx.font = `${D(10)}px Michroma`; ctx.textAlign = "center"; ctx.fillText("P L E I A D E S", w / 2, h * 0.66); ctx.textAlign = "left"; }
+    if (cur.k === "Pleiades") { const p = proj([56.8, 24.1]); if (p) { const g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], D(90)); g.addColorStop(0, "rgba(150,175,255,.16)"); g.addColorStop(1, "rgba(150,175,255,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); } ctx.fillStyle = "rgba(230,235,255,.75)"; ctx.font = `${D(12)}px Michroma`; ctx.textAlign = "center"; ctx.fillText("P L E I A D E S", w / 2, h * 0.66); ctx.textAlign = "left"; }
     if (v.city) drawCity(ctx, dpr, v.city, 0, h / dpr, w / dpr, { lights: 0.8, vScale: 0.55 });
   }
   function show(o, b) {
@@ -417,10 +417,11 @@ function scrubHills(ctx, dpr, W, gy, h) {
     // ground
     const gr = ctx.createLinearGradient(0, D(G), 0, D(H)); gr.addColorStop(0, "#090B18"); gr.addColorStop(1, "#04050C"); ctx.fillStyle = gr; ctx.fillRect(0, D(G), w, h);
     // the sea on the left, with a curved beach lit by the city
-    const sea = ctx.createLinearGradient(0, D(G), 0, D(H)); sea.addColorStop(0, "#151C44"); sea.addColorStop(1, "#070A1E");
+    const sea = ctx.createLinearGradient(0, D(G), 0, D(H)); sea.addColorStop(0, "#10142E"); sea.addColorStop(1, "#06081A");
     ctx.fillStyle = sea; ctx.beginPath(); ctx.moveTo(0, D(G)); ctx.lineTo(D(W * 0.26), D(G)); ctx.bezierCurveTo(D(W * 0.2), D(G + (H - G) * 0.4), D(W * 0.1), D(G + (H - G) * 0.6), D(W * 0.05), D(H)); ctx.lineTo(0, D(H)); ctx.fill();
-    ctx.strokeStyle = "rgba(233,169,58,.25)"; ctx.lineWidth = D(1);
-    for (let y = G + 3; y < H; y += 4) { const k = (y - G) / (H - G), x1 = W * (0.26 - 0.2 * k); ctx.beginPath(); ctx.moveTo(D(x1 - 20 - r() * 70), D(y)); ctx.lineTo(D(x1 - 6), D(y)); ctx.stroke(); }
+    { ctx.save(); ctx.clip();   // inside the sea: only a soft glow where the city's light falls on the water
+      const rf = ctx.createRadialGradient(D(W * 0.24), D(G), 0, D(W * 0.24), D(G), D(W * 0.22)); rf.addColorStop(0, "rgba(233,169,58,.16)"); rf.addColorStop(1, "rgba(233,169,58,0)");
+      ctx.fillStyle = rf; ctx.fillRect(0, D(G), D(W * 0.3), D(H - G)); ctx.restore(); }
     const sand = ctx.createLinearGradient(D(W * 0.05), 0, D(W * 0.4), 0); sand.addColorStop(0, "#3A3036"); sand.addColorStop(1, "#14121C");
     ctx.fillStyle = sand; ctx.beginPath(); ctx.moveTo(D(W * 0.26), D(G)); ctx.lineTo(D(W * 0.32), D(G)); ctx.bezierCurveTo(D(W * 0.3), D(G + (H - G) * 0.5), D(W * 0.27), D(G + (H - G) * 0.8), D(W * 0.26), D(H)); ctx.lineTo(D(W * 0.05), D(H)); ctx.bezierCurveTo(D(W * 0.1), D(G + (H - G) * 0.6), D(W * 0.2), D(G + (H - G) * 0.4), D(W * 0.26), D(G)); ctx.fill();
     // hatchlings crawling up the beach, toward the city lights instead of the sea
@@ -445,18 +446,18 @@ function scrubHills(ctx, dpr, W, gy, h) {
   const svg = d3.select("#ledChart").append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img").attr("aria-label", "LED conversion programs and our sky values per city");
   svg.selectAll(".yr").data(YEARS).join("g").call(g => {
     g.append("line").attr("x1", d => x(d)).attr("x2", d => x(d)).attr("y1", top - 8).attr("y2", H).attr("stroke", "rgba(200,212,255,.16)").attr("stroke-dasharray", "2 4");
-    g.append("text").attr("x", d => x(d)).attr("y", top - 16).attr("text-anchor", "middle").attr("fill", "#9AA0B8").attr("font-family", "Michroma").attr("font-size", 11).text(d => d);
+    g.append("text").attr("x", d => x(d)).attr("y", top - 16).attr("text-anchor", "middle").attr("fill", "#9AA0B8").attr("font-family", "Michroma").attr("font-size", 13.5).text(d => d);
   });
   LED.forEach(([city, a, b, label], i) => {
     const y = top + i * rowH + 18, g = svg.append("g");
-    g.append("text").attr("x", 0).attr("y", y + 5).attr("fill", "#F4F1E8").attr("font-family", "Michroma").attr("font-size", 11).attr("letter-spacing", 1.5).text(city.toUpperCase());
+    g.append("text").attr("x", 0).attr("y", y + 5).attr("fill", "#F4F1E8").attr("font-family", "Michroma").attr("font-size", 13.5).attr("letter-spacing", 1.5).text(city.toUpperCase());
     g.append("rect").attr("x", x(a)).attr("y", y - 4).attr("width", x(b) - x(a)).attr("height", 8).attr("fill", "#E9A93A").attr("opacity", 0.85);
-    g.append("text").attr("x", x(a)).attr("y", y - 10).attr("fill", "#EBCFB2").attr("font-family", "Questrial").attr("font-size", 13).text(label);
+    g.append("text").attr("x", x(a)).attr("y", y - 10).attr("fill", "#EBCFB2").attr("font-family", "Questrial").attr("font-size", 15).text(label);
     YEARS.forEach(yr => {
       const v = story.grid.find(r => r.City === city && r.Year === yr), cx = x(yr), cy = y + 34;
       g.append("rect").attr("x", cx - 22).attr("y", cy - 13).attr("width", 44).attr("height", 26).attr("fill", rgb(skyTone(v.mag))).attr("opacity", thin(v.n) ? 0.5 : 1)
         .attr("stroke", thin(v.n) ? "#E9A93A" : "rgba(200,212,255,.2)").attr("stroke-dasharray", thin(v.n) ? "3 3" : null);
-      g.append("text").attr("x", cx).attr("y", cy + 5).attr("text-anchor", "middle").attr("fill", thin(v.n) ? "#E9A93A" : "#F4F1E8").attr("font-family", "Michroma").attr("font-size", 11).text(v.mag.toFixed(2));
+      g.append("text").attr("x", cx).attr("y", cy + 5).attr("text-anchor", "middle").attr("fill", thin(v.n) ? "#E9A93A" : "#F4F1E8").attr("font-family", "Michroma").attr("font-size", 13.5).text(v.mag.toFixed(2));
     });
   });
 }
@@ -527,26 +528,37 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
   redraws.push(() => paint(Lcur)); update();
 }
 
-/* ---------- 11 · FLAGSTAFF ---------- */
+/* ---------- 11 · FLAGSTAFF: one example, not a comparison ---------- */
 {
-  const T = [["1958", "First outdoor-lighting ordinance in the world: searchlights banned to protect Lowell Observatory."], ["1989", "Lighting code: full shielding, amber light, lumen caps per acre, stricter zones near the observatories."],
-    ["2001", "First International Dark Sky City."], ["1989–2003", "Light grew 17% while the city grew; 43% was expected without the code (Luginbuhl et al. 2009)."]];
-  $("#flagTimeline").innerHTML = T.map(([y, t]) => `<div><b>${y}</b><p>${t}</p></div>`).join("");
-  const host = $("#flagCores");
-  [["New York", "New York"], ["Chicago", "Chicago"], ["Phoenix", "Phoenix"], ["Los Angeles", "Los Angeles"], ["Flagstaff", "flagtown"]].forEach(([city, skl]) => {
-    const v = story.cores.find(r => r.City === city), f = el("figure", { class: city === "Flagstaff" ? "flag" : "" },
-      `<canvas></canvas><figcaption class="${city === "Flagstaff" ? "amber" : ""}">${city}<span class="m ${thin(v.n) ? "thinlbl" : ""}">${v.mag.toFixed(2)}</span><span>≈ ${nStars(v.mag)} stars · <span class="${thin(v.n) ? "thinlbl" : ""}" style="display:inline">${v.n} sites</span></span></figcaption>`);
-    host.append(f);
-    tile(f.querySelector("canvas"), v.mag, v.n, { city: skl, lights: city === "Flagstaff" ? 0.25 : 0.8, vScale: city === "Flagstaff" ? 0.25 : 0.7, fov: 75 });
-  });
-  const yrs = $("#flagYears");
-  yrs.innerHTML = `<h3 style="margin-bottom:14px">Flagstaff downtown by year</h3><div class="years3"></div>`;
-  YEARS.forEach(y => {
-    const v = story.flagstaff_by_year.find(r => r.Year === y), box = yrs.querySelector(".years3");
-    if (!v) { box.append(el("figure", {}, `<div class="empty">no data</div><figcaption>${y}</figcaption>`)); return; }
-    const f = el("figure", {}, `<canvas></canvas><figcaption>${v.mag.toFixed(2)}<span>${y} · ${v.n} sites</span></figcaption>`); box.append(f);
-    tile(f.querySelector("canvas"), v.mag, v.n, { city: null, fov: 60 });
-  });
+  const core = story.flagstaff_core[0], yrs = story.flagstaff_by_year, big = story.cores.filter(r => r.City !== "Flagstaff");
+  const lo = d3.min(big, r => r.mag), hi = d3.max(big, r => r.mag);
+  // the sky itself: downtown Flagstaff, all years
+  $("#flagSkyCap").innerHTML = `Downtown Flagstaff, 2010–2025: limiting magnitude <b>${core.mag.toFixed(2)}</b> · ≈ ${nStars(core.mag)} stars · ${core.n} sites`;
+  const fc = $("#flagSky");
+  const paintSky = () => { const r = drawSky(fc, sky, { limit: core.mag, center: [84, 4], fov: 80, lines: true, only: KEY, starScale: 0.9 }); if (!r) return;
+    drawCity(r.ctx, r.dpr, "flagtown", 0, r.h / r.dpr, r.w / r.dpr, { lights: 0.2 }); };
+  later(paintSky); redraws.push(paintSky);
+  // rules on a timeline, with the three measured years and the big-city range behind them
+  const host = $("#flagChart"), W = 1100, H = 360, m = { l: 64, r: 24, t: 70, b: 40 };
+  const x = d3.scaleLinear([1954, 2027], [m.l, W - m.r]), y = d3.scaleLinear([1.6, 5.2], [H - m.b, m.t]);
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+    .attr("aria-label", "Flagstaff lighting rules from 1958 and its downtown sky in 2010, 2020 and 2025, above the range of the four big city centers");
+  svg.append("rect").attr("x", x(2010) - 8).attr("width", x(2025) - x(2010) + 16).attr("y", y(hi)).attr("height", y(lo) - y(hi)).attr("fill", "rgba(154,160,184,.16)");
+  svg.append("text").attr("x", x(2010) - 14).attr("y", y((lo + hi) / 2) + 5).attr("text-anchor", "end").attr("fill", "#9AA0B8").attr("font-size", 14)
+    .text(`Big-city downtowns ${lo.toFixed(1)}–${hi.toFixed(1)}`);
+  y.ticks(5).forEach(t => { svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", "rgba(154,160,184,.12)");
+    svg.append("text").attr("x", m.l - 10).attr("y", y(t) + 4).attr("text-anchor", "end").attr("fill", "#9AA0B8").attr("font-size", 13).text(t); });
+  svg.append("text").attr("x", 2).attr("y", y(5.2) + 4).attr("text-anchor", "start").attr("fill", "#9AA0B8").attr("font-size", 12).text("darker ↑");
+  [1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(t => svg.append("text").attr("x", x(t)).attr("y", H - 12).attr("text-anchor", "middle").attr("fill", "#9AA0B8").attr("font-size", 13).text(t));
+  const EV = [[1958, "1958 · first outdoor-lighting ordinance in the world"], [1989, "1989 · lighting code: shielding, amber light, caps"], [2001, "2001 · first International Dark Sky City"]];
+  EV.forEach(([yr, t], k) => { svg.append("line").attr("x1", x(yr)).attr("x2", x(yr)).attr("y1", m.t - 40 + k * 18).attr("y2", H - m.b).attr("stroke", "#E9A93A").attr("stroke-width", 1.2).attr("stroke-dasharray", "3 4");
+    svg.append("text").attr("x", x(yr) + 6).attr("y", m.t - 44 + k * 18).attr("fill", "#E9A93A").attr("font-size", 13.5).text(t); });
+  svg.append("line").attr("x1", x(1989)).attr("x2", x(2003)).attr("y1", y(1.85)).attr("y2", y(1.85)).attr("stroke", "#E9A93A").attr("stroke-width", 3);
+  svg.append("text").attr("x", x(1989)).attr("y", y(1.85) - 8).attr("fill", "#cdd1e0").attr("font-size", 13).text("1989–2003: light grew 17%; 43% expected without the code");
+  yrs.forEach(r => { const g = svg.append("g").attr("transform", `translate(${x(r.Year)},${y(r.mag)})`);
+    g.append("circle").attr("r", 7).attr("fill", "#F4F1E8").attr("stroke", r.n < 10 ? "#E9A93A" : "none").attr("stroke-dasharray", "2 2");
+    g.append("text").attr("y", -16).attr("text-anchor", "middle").attr("fill", "#F4F1E8").attr("font-size", 15).text(r.mag.toFixed(2));
+    g.append("text").attr("y", 26).attr("text-anchor", "middle").attr("fill", "#9AA0B8").attr("font-size", 12).text(`${r.Year} · ${r.n} sites`); });
 }
 
 /* ---------- 12 · PROPOSALS PER CITY ---------- */
@@ -566,24 +578,21 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
       if (!a) for (const [dx, ang] of [[-0.05, -0.35], [0.05, 0.25]]) { ctx.save(); ctx.translate(dpr * (x + W * dx), dpr * y); ctx.rotate(ang); const b = ctx.createLinearGradient(0, 0, 0, -dpr * H); b.addColorStop(0, "rgba(230,238,255,.5)"); b.addColorStop(1, "rgba(230,238,255,0)"); ctx.fillStyle = b; ctx.beginPath(); ctx.moveTo(-dpr * 2, 0); ctx.lineTo(dpr * 2, 0); ctx.lineTo(dpr * 14, -dpr * H); ctx.lineTo(-dpr * 14, -dpr * H); ctx.fill(); ctx.restore(); } } },
     lots: { sky: () => "suburb", lights: [0.5, 0.3], fx(ctx, dpr, W, H, g, a) { for (const f of [0.2, 0.45, 0.7, 0.92]) lamp(ctx, dpr, W * f, g - H * 0.3, g, a ? "cutoff" : "glare", a ? AMB : WHITE, 1); } },
     timers: { sky: () => "desert", lights: [0.1, 0.05], fx(ctx, dpr, W, H, g, a) { for (const f of [0.15, 0.4, 0.65]) lamp(ctx, dpr, W * f, g - H * 0.32, g, a ? "off" : "glare", WHITE, 1);
-      if (a) { ctx.font = `${10 * dpr}px Michroma`; ctx.fillStyle = "#F4F1E8"; ctx.textAlign = "right"; ctx.fillText("2 AM", dpr * (W - 10), dpr * 20); ctx.textAlign = "left"; } } },
+      if (a) { ctx.font = `${12 * dpr}px Michroma`; ctx.fillStyle = "#F4F1E8"; ctx.textAlign = "right"; ctx.fillText("2 AM", dpr * (W - 10), dpr * 20); ctx.textAlign = "left"; } } },
   };
-  const CITY = {
-    "New York": ["A vertical city under a regional dome", "The lowest sky of the four in the core (2.10 at 0–10 km), and a glow so wide it only reaches 3.58 beyond 100 km.", [
-      ["towers", "Lights-out for office towers", "INTENSITY", "A lighting curfew after midnight for corporate skyscrapers and empty lobbies."],
-      ["screens", "Screens and billboards", "INTENSITY", "Night brightness limits and switch-off hours for LED billboards, storefronts and lit façades."],
-      ["blinds", "Automatic blinds", "DIRECTION", "Night shading in tall homes and offices keeps indoor light from leaking into the sky."]]],
-    Chicago: ["Industrial corridors on flat land", "A heavily affected core (2.40, only 7 sites) that stays dim out to 50 km (2.83) before improving at the edges (3.47–3.52).", [
-      ["floodlights", "Industrial parks and rail yards", "DIRECTION", "Swap open floodlights at warehouses, rail terminals and loading zones for full-cutoff fixtures aimed at the ground."],
-      ["lakefront", "Façades and the lakefront", "INTENSITY · DIRECTION", "Turn off façade floodlights on landmarks and bridges after midnight; shield harbor lights so Lake Michigan doesn’t mirror them."]]],
-    "Los Angeles": ["A city that never ends, in a basin", "The core’s 3.17 rests on only 6 sites; the sky drops to 2.56 at 10–25 km and stalls around 2.9–3.0 even 100–150 km out.", [
-      ["homes", "Neighborhood-scale rules", "COLOR · DIRECTION", "Shielded fixtures and warm bulbs (≤2700K) for homes, yards and pools: millions of houses add up."],
-      ["stadium", "Stadiums, events and searchlights", "DIRECTION", "Limit skyward searchlights, and coordinate rules across cities so light isn’t trapped by the mountains and the inversion layer (our hypothesis)."]]],
-    Phoenix: ["Suburbs against a clean desert sky", "From 2.57 downtown to 4.43 at 50–100 km: once the city’s footprint ends, the desert sky comes back.", [
-      ["lots", "Light caps for strip malls and dealerships", "INTENSITY · COLOR", "Maximum lumens per area for strip malls, car dealerships and new subdivisions."],
-      ["timers", "Timers for lots and fields", "INTENSITY", "Sensors and automatic switch-off when parking lots and sports fields close, as a buffer around desert preserves."]]],
-  };
-  const menu = $("#propMenu"), body = $("#propBody");
+  // [scene, title, lever, text, city used in the picture]. Every measure applies to all four cities.
+  const MEASURES = [
+    ["towers", "Lights-out for office towers", "INTENSITY", "A lighting curfew after midnight for corporate skyscrapers and empty lobbies.", "New York"],
+    ["screens", "Screens and billboards", "INTENSITY", "Night brightness limits and switch-off hours for LED billboards, storefronts and lit façades.", "New York"],
+    ["stadium", "Stadiums, events and searchlights", "DIRECTION", "Aim event lighting at the field, limit skyward searchlights, and coordinate rules with neighboring cities so light isn’t trapped over the whole region.", "Chicago"],
+    ["lakefront", "Façades and waterfronts", "INTENSITY · DIRECTION", "Turn off façade floodlights on landmarks and bridges after midnight; shield waterfront lights so the water doesn’t mirror them.", "Chicago"],
+    ["homes", "Neighborhood-scale rules", "COLOR · DIRECTION", "Shielded fixtures and warm bulbs (≤2700K) for homes, yards and pools: millions of houses add up.", "Los Angeles"],
+    ["blinds", "Automatic blinds", "DIRECTION", "Night shading in tall homes and offices keeps indoor light from leaking into the sky.", "Los Angeles"],
+    ["floodlights", "Industrial parks and rail yards", "DIRECTION", "Swap open floodlights at warehouses, rail terminals and loading zones for full-cutoff fixtures aimed at the ground.", "Phoenix"],
+    ["lots", "Light caps for strip malls and dealerships", "INTENSITY · COLOR", "Maximum lumens per area for strip malls, car dealerships and new subdivisions.", "Phoenix"],
+    ["timers", "Timers for lots and fields", "INTENSITY", "Sensors and automatic switch-off when parking lots and sports fields close, as a buffer around parks and nature preserves.", "Phoenix"],
+  ];
+  const body = $("#propBody");
   function scene(c, city, key, after) {
     const sc = SC[key], skl = sc.sky(city);
     const s = drawSky(c, sky, { limit: after ? 3.4 : 2.3, center: [84, 14], fov: 70, lines: true, only: ["Ori", "Tau"], starScale: 0.7 }); if (!s) return;
@@ -592,20 +601,26 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
     if (!sc.reflect) { ctx.fillStyle = "#05070F"; ctx.fillRect(0, g * dpr, w, h); }
     sc.fx?.(ctx, dpr, W, H, g, after);
   }
-  function show(city) {
-    menu.querySelectorAll(".btn").forEach(b => b.classList.toggle("on", b.textContent === city));
-    const [head, diag, ms] = CITY[city];
-    body.innerHTML = `<div class="prop"><div class="diag"><h3 class="amber" style="margin-bottom:10px">What the data shows</h3><p class="lede" style="font-size:18px">${head}.</p><p>${diag}</p><div class="strip"></div><p class="note" style="margin-top:6px">km from the city center →</p></div><div class="measures"></div></div>`;
-    const strip = body.querySelector(".strip");
-    BANDS.forEach(b => { const r = ring(city, b), f = el("figure", {}, `<canvas></canvas><figcaption><b class="${thin(r.n) ? "thinlbl" : ""}">${r.mag.toFixed(2)}</b>${b.replace("-", "–")}</figcaption>`); strip.append(f);
-      tile(f.querySelector("canvas"), r.mag, r.n, { city: null, fov: 40, lines: false }); });
-    const mh = body.querySelector(".measures");
-    ms.forEach(([key, title, lever, text], i) => {
-      const m = el("div", { class: "measure" }, `<div class="ba"><canvas></canvas><canvas></canvas><label style="left:8px">BEFORE</label><label style="left:calc(50% + 10px)">AFTER</label></div><div><div class="tag">0${i + 1} · SOLUTION: ${lever}</div><h4>${title}</h4><p>${text}</p></div>`);
-      mh.append(m); const [a, b] = m.querySelectorAll("canvas");
-      later(() => { scene(a, city, key, false); scene(b, city, key, true); });
-    });
-  }
-  CITIES.forEach(city => { const b = el("button", { class: "btn" }, city); b.onclick = () => show(city); menu.append(b); });
-  show("New York");
+  // one measure at a time: buttons grouped by lever, one large scene, a line to drag between before and after
+  const SHORT = { towers: "Towers", screens: "Billboards", lakefront: "Waterfronts", lots: "Malls", timers: "Timers", stadium: "Stadiums", blinds: "Blinds", floodlights: "Industry", homes: "Homes" };
+  const GROUPS = [["Intensity", ["towers", "screens", "lakefront", "lots", "timers"]], ["Direction", ["stadium", "blinds", "floodlights"]], ["Color", ["homes"]]];
+  const btns = $("#propBtns"), cb = $("#propBefore"), ca = $("#propAfter"), stage = $("#propBA"), dv = $("#propDiv"), txt = $("#propText");
+  btns.innerHTML = GROUPS.map(([g, keys]) => `<div class="pgrp"><span>${g}</span>${keys.map(k => `<button class="btn" data-k="${k}">${SHORT[k]}</button>`).join("")}</div>`).join("");
+  let cur = "towers", split = 0.5;
+  const setSplit = v => { split = Math.max(0, Math.min(1, v)); ca.style.clipPath = `inset(0 0 0 ${split * 100}%)`; dv.style.left = `${split * 100}%`; };
+  const draw = () => { const [, , , , city] = MEASURES.find(mm => mm[0] === cur); scene(cb, city, cur, false); scene(ca, city, cur, true); };
+  const pick = k => { cur = k; const [, title, lever, text, city] = MEASURES.find(mm => mm[0] === k);
+    btns.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
+    txt.innerHTML = `<div class="tag">${lever}</div><h3>${title}</h3><p>${text}</p><p class="shown">Pictured: ${city}. Applies to all four cities.</p>`;
+    later(draw); };
+  btns.onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); };
+  const fromEvent = e => { const r = stage.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); };
+  stage.addEventListener("pointerdown", e => { stage.setPointerCapture(e.pointerId); fromEvent(e); stage.onpointermove = fromEvent; });
+  stage.addEventListener("pointerup", () => { stage.onpointermove = null; });
+  stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") setSplit(split - 0.05); if (e.key === "ArrowRight") setSplit(split + 0.05); });
+  setSplit(0.5); pick(cur); redraws.push(draw);
+  // what cities already did (the LED programs) sits behind the proposals, one click away
+  const swap = $("#propSwap"), front = $("#propFront"), back = $("#propBack"), ttl = $("#propTitle");
+  swap.onclick = () => { const toBack = back.hidden; back.hidden = !toBack; front.hidden = toBack;
+    swap.textContent = toBack ? "Back to our proposals ↻" : "What cities already did ↻"; ttl.textContent = toBack ? "What did cities do with their lights?" : "What every city could do"; };
 }

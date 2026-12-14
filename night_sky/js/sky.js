@@ -105,9 +105,9 @@ export function drawSky(canvas, sky, opts) {
   // 7 · labels: constellation names (spaced caps) and bright star names (italic)
   if (opts.labels) {
     ctx.textAlign = "center"; ctx.fillStyle = "rgba(230,235,255,0.55)";
-    ctx.font = `${10 * dpr}px Michroma, sans-serif`;
+    ctx.font = `${11.5 * dpr}px Michroma, sans-serif`;
     for (const [ra, dec, name, rank] of sky.names) { if (rank > 1 || (opts.onlyNames && !opts.onlyNames.includes(name))) continue; const p = proj([ra, dec]); if (p && p[0] > 0 && p[0] < w && p[1] > 0 && p[1] < h * 0.8) ctx.fillText(name.toUpperCase().split("").join(" "), p[0], p[1]); }
-    ctx.textAlign = "left"; ctx.font = `italic ${10 * dpr}px Questrial, sans-serif`; ctx.fillStyle = "rgba(230,235,255,0.6)";
+    ctx.textAlign = "left"; ctx.font = `italic ${11.5 * dpr}px Questrial, sans-serif`; ctx.fillStyle = "rgba(230,235,255,0.6)";
     for (const [ra, dec, name, mag] of sky.stars_named) { if (mag > Math.min(L, 1.6)) continue; const p = proj([ra, dec]); if (p && p[0] > 0 && p[0] < w - 60 * dpr && p[1] > 0 && p[1] < h * 0.8) ctx.fillText(name, p[0] + 6 * dpr, p[1] + 3 * dpr); }
   }
   return { proj, ctx, dpr, w, h };

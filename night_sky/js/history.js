@@ -117,7 +117,7 @@ function horizon(ctx, D, kind, W, G, a) {
     const isle = (x0, x1, hh) => { ctx.beginPath(); ctx.moveTo(D(x0), D(G)); ctx.bezierCurveTo(D(x0 + (x1 - x0) * 0.25), D(G - hh * 0.9), D(x0 + (x1 - x0) * 0.45), D(G - hh * 1.1), D(x0 + (x1 - x0) * 0.6), D(G - hh * 0.7)); ctx.bezierCurveTo(D(x0 + (x1 - x0) * 0.75), D(G - hh * 0.45), D(x0 + (x1 - x0) * 0.9), D(G - hh * 0.3), D(x1), D(G)); ctx.closePath(); ctx.fill(); };
     ctx.fillStyle = "rgba(14,16,40,.85)"; isle(W * 0.02, W * 0.2, 26); isle(W * 0.16, W * 0.3, 14); isle(W * 0.86, W * 0.97, 12);
     { let q = 9; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 70; i++) { const y = G + 6 + r() * 60, x = r() * W, l = 4 + r() * 14; ctx.fillStyle = `rgba(214,220,255,${0.05 + 0.12 * r()})`; ctx.fillRect(D(x), D(y), D(l), D(0.8)); } }
-    if (hasSil("canoe")) drawSil(ctx, D(1), "canoe", cx - 130, G + 6, 260, { height: 260 * 515 / 1105, lights: 0, solid: true });
+    if (hasSil("canoe")) drawSil(ctx, D(1), "canoe", cx - 150, G + 4, 300, { height: 300 * 654 / 1538, lights: 0, solid: true });   // Sara's double-hulled canoe, side view
     else {
     poly([[cx - 110, G - 8], [cx + 110, G - 8], [cx + 92, G + 4], [cx - 96, G + 4]]);
     const claw = (bx, hgt, wid) => { ctx.beginPath(); ctx.moveTo(D(bx), D(G - 10)); ctx.lineTo(D(bx - wid * 0.55), D(G - hgt)); ctx.quadraticCurveTo(D(bx - wid * 0.05), D(G - hgt * 0.55), D(bx + wid * 0.45), D(G - hgt * 0.95)); ctx.closePath(); ctx.fill(); ctx.stroke(); };
@@ -146,7 +146,7 @@ function frame() {
   const fade = 1 - Math.min(t, 1 - t) * 2;
   if (near.polarCircle) { ctx.save(); ctx.setLineDash([D(3), D(5)]); ctx.strokeStyle = `rgba(233,169,58,${0.7 * fade})`; ctx.lineWidth = D(1); ctx.beginPath(); path(d3.geoCircle().center([37.95, 89.26]).radius(near.polarCircle)()); ctx.stroke(); ctx.restore(); }
   if (near.mags) {
-    ctx.font = `${D(11)}px Michroma`; ctx.fillStyle = `rgba(233,169,58,${0.9 * fade})`; ctx.textAlign = "left";
+    ctx.font = `${D(13)}px Michroma`; ctx.fillStyle = `rgba(233,169,58,${0.9 * fade})`; ctx.textAlign = "left";
     for (const [ra, dec, m] of sky.stars) { if (m > 4.2) break; if (Math.abs(ra - 84) > 14 || dec < -12 || dec > 14) continue; const q = proj([ra, dec]); if (q) ctx.fillText(Math.max(1, Math.round(m)), q[0] + D(7), q[1] - D(5)); }
   }
   for (const tg of near.targets) { const q = proj(tg.p); if (q) ring(ctx, D, q, tg.r, tg.label, fade); }
@@ -168,7 +168,7 @@ function ring(ctx, D, q, rad, label, a) {
   if (a <= 0.02) return;
   ctx.strokeStyle = `rgba(233,169,58,${0.85 * a})`; ctx.lineWidth = D(1); ctx.beginPath(); ctx.arc(q[0], q[1], D(rad), 0, 2 * Math.PI); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(q[0] + D(rad * 0.71), q[1] - D(rad * 0.71)); ctx.lineTo(q[0] + D(rad * 0.71 + 26), q[1] - D(rad * 0.71 + 26)); ctx.lineTo(q[0] + D(rad * 0.71 + 60), q[1] - D(rad * 0.71 + 26)); ctx.stroke();
-  ctx.fillStyle = `rgba(244,241,232,${a})`; ctx.font = `${D(12)}px Questrial`; ctx.textAlign = "left"; ctx.fillText(label, q[0] + D(rad * 0.71 + 66), q[1] - D(rad * 0.71 + 22));
+  ctx.fillStyle = `rgba(244,241,232,${a})`; ctx.font = `${D(14)}px Questrial`; ctx.textAlign = "left"; ctx.fillText(label, q[0] + D(rad * 0.71 + 66), q[1] - D(rad * 0.71 + 22));
 }
 
 /* ---------- then and now: the last era turns over to show the table ---------- */
