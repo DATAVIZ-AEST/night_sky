@@ -284,3 +284,19 @@ i.thin { outline: 1px dashed rgba(233,169,58,.8); outline-offset: 3px; }
 .flagsky { margin: 34px 0 10px; } .flagsky canvas { display: block; width: 100%; aspect-ratio: 21 / 8; height: auto; border: 1px solid var(--line); }
 .flagsky figcaption { margin-top: 10px; font-size: 15px; color: #cdd1e0; } .flagsky figcaption b { color: #F4F1E8; font-weight: 400; font-family: var(--head); }
 .flagchart { margin-top: 30px; } .flagchart svg { width: 100%; height: auto; display: block; }
+.flagchart svg { margin-bottom: 26px; }
+.flagchart .fl-h { fill: #9AA0B8; font: 12px var(--body, Questrial); letter-spacing: .14em; }
+.flagchart .fl-yr { fill: #E9A93A; font: 20px var(--head, Michroma); }
+.flagchart .fl-t { fill: #F4F1E8; font: 16px var(--body, Questrial); }
+.flagchart .fl-s { fill: #9AA0B8; font: 13.5px var(--body, Questrial); }
+.flagchart .fl-v { fill: #F4F1E8; font: 17px var(--head, Michroma); }
+.flagchart .fl-mute { fill: #9AA0B8; }
+.flagchart .fl-call { fill: #E9A93A; font: 15px var(--body, Questrial); }
+.pclock { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; font: clamp(48px, 11vw, 150px) var(--head); color: rgba(244,241,232,.55); filter: blur(2px); letter-spacing: .04em; text-shadow: 0 0 30px rgba(0,0,0,.6); }
+.pba.anim { cursor: default; } .pba.anim .pdiv, .pba.anim label { display: none; }
+.pba #propAfter { transition: opacity .9s ease; }
+.pba:not(.anim) .pclock { display: none; }
+.pclock.small { place-items: start end; padding: 14px 18px; font: 13px var(--head); letter-spacing: .14em; color: #F4F1E8; filter: none; text-transform: uppercase; }
+/* v27: the three levers stacked, one row each */
+.pbtns { flex-direction: column; flex-wrap: nowrap; gap: 12px; }
+.pgrp > span { min-width: 130px; }

@@ -236,7 +236,7 @@
     <p class="lede">In 1958 Flagstaff banned searchlights to protect Lowell Observatory. Six decades of lighting rules later, its downtown still has a sky that New York, Chicago, Los Angeles and Phoenix lose within 10 km of their centers. But its sky is slowly brightening too.</p>
     <figure class="flagsky"><canvas id="flagSky"></canvas><figcaption id="flagSkyCap"></figcaption></figure>
     <div id="flagChart" class="flagchart"></div>
-    <p class="note">Dots: downtown Flagstaff in the Globe at Night years with enough reports (other years have no data, and nothing is drawn between them). Gray band: downtown New York, Chicago, Los Angeles and Phoenix, 2010–2025 (Chicago and Los Angeles from fewer than 10 sites). Flagstaff is a small city (~77,000 people) next to a national forest, not a Manhattan. Rules slow the loss; they don’t stop it. Sources: City of Flagstaff; Luginbuhl et al. (2009); DarkSky International.</p>
+    <p class="note">Flagstaff: the Globe at Night years with enough downtown reports. Big cities: downtown New York, Chicago, Los Angeles and Phoenix. Flagstaff is a small city (~77,000 people) next to a national forest, not a Manhattan: rules slow the loss; they don’t stop it. Sources: City of Flagstaff; Luginbuhl et al. (2009); DarkSky International.</p>
   </div>
 </section>
 
@@ -244,16 +244,16 @@
 <section class="band lab" id="proposals">
   <div class="wrap">
     <div class="fliphead" style="align-items:flex-end">
-      <div><div class="kicker">Our proposals</div><h2 id="propTitle">What every city could do</h2></div>
+      <div><h2 id="propTitle">What every city could do</h2></div>
       <button class="btn" id="propSwap">What cities already did ↻</button>
     </div>
     <div id="propFront">
-      <p class="lede">These measures apply to all four cities we studied. Each picture uses one city as an example, but none is specific to it: a plan for one city would need more local data than we have. Pick a measure, then drag the line to compare.</p>
+      <p class="lede">These measures apply to all four cities we studied. Each picture uses one city as an example, but none is specific to it: a plan for one city would need more local data than we have. Pick a measure to see it before and after.</p>
       <div class="pbtns" id="propBtns"></div>
       <div class="psol">
         <div class="pba" id="propBA" tabindex="0" aria-label="Before and after. Drag, or use the arrow keys, to compare.">
           <canvas id="propBefore"></canvas><canvas id="propAfter"></canvas>
-          <div class="pdiv" id="propDiv"><span>‹ ›</span></div>
+          <div class="pdiv" id="propDiv"><span>‹ ›</span></div><div class="pclock" id="propClock" aria-live="polite"></div>
           <label class="l">BEFORE</label><label class="r">AFTER</label>
         </div>
         <div class="ptext" id="propText"></div>

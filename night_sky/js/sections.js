@@ -129,7 +129,7 @@ function tile(c, L, n, { city = "generic", lights = 0.5, center = [84, 4], fov =
       const a = -Math.PI / 4; ctx.fillStyle = "rgba(154,160,184,.8)"; ctx.fillText(k === 150 ? "150 km" : String(k), D(cx + Math.cos(a) * rad(k) + 4), D(cy + Math.sin(a) * rad(k) - 3));
     }
     ctx.setLineDash([]);
-    { const nx = cx + rad(150) * Math.cos(-Math.PI / 4) + 46, ny = cy - rad(150) * Math.sin(Math.PI / 4) - 10;   // north arrow, top right of the dial
+    { const nx = cx - rad(150) * Math.cos(Math.PI / 4) - 40, ny = cy - rad(150) * Math.sin(Math.PI / 4) - 10;   // north arrow, top left of the dial (the ring labels sit top right)
       ctx.strokeStyle = "rgba(244,241,232,.7)"; ctx.fillStyle = "rgba(244,241,232,.8)"; ctx.lineWidth = D(1.2);
       ctx.beginPath(); ctx.moveTo(D(nx), D(ny + 16)); ctx.lineTo(D(nx), D(ny - 8)); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(D(nx - 4), D(ny - 2)); ctx.lineTo(D(nx), D(ny - 10)); ctx.lineTo(D(nx + 4), D(ny - 2)); ctx.fill();
@@ -533,32 +533,54 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
   const core = story.flagstaff_core[0], yrs = story.flagstaff_by_year, big = story.cores.filter(r => r.City !== "Flagstaff");
   const lo = d3.min(big, r => r.mag), hi = d3.max(big, r => r.mag);
   // the sky itself: downtown Flagstaff, all years
-  $("#flagSkyCap").innerHTML = `Downtown Flagstaff, 2010–2025: limiting magnitude <b>${core.mag.toFixed(2)}</b> · ≈ ${nStars(core.mag)} stars · ${core.n} sites`;
+  $("#flagSkyCap").innerHTML = `Downtown Flagstaff: <b>≈ ${nStars(core.mag)} stars</b> on an average night, 2010–2025`;
   const fc = $("#flagSky");
   const paintSky = () => { const r = drawSky(fc, sky, { limit: core.mag, center: [84, 4], fov: 80, lines: true, only: KEY, starScale: 0.9 }); if (!r) return;
     drawCity(r.ctx, r.dpr, "flagtown", 0, r.h / r.dpr, r.w / r.dpr, { lights: 0.2 }); };
   later(paintSky); redraws.push(paintSky);
-  // rules on a timeline, with the three measured years and the big-city range behind them
-  const host = $("#flagChart"), W = 1100, H = 360, m = { l: 64, r: 24, t: 70, b: 40 };
-  const x = d3.scaleLinear([1954, 2027], [m.l, W - m.r]), y = d3.scaleLinear([1.6, 5.2], [H - m.b, m.t]);
-  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
-    .attr("aria-label", "Flagstaff lighting rules from 1958 and its downtown sky in 2010, 2020 and 2025, above the range of the four big city centers");
-  svg.append("rect").attr("x", x(2010) - 8).attr("width", x(2025) - x(2010) + 16).attr("y", y(hi)).attr("height", y(lo) - y(hi)).attr("fill", "rgba(154,160,184,.16)");
-  svg.append("text").attr("x", x(2010) - 14).attr("y", y((lo + hi) / 2) + 5).attr("text-anchor", "end").attr("fill", "#9AA0B8").attr("font-size", 14)
-    .text(`Big-city downtowns ${lo.toFixed(1)}–${hi.toFixed(1)}`);
-  y.ticks(5).forEach(t => { svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(t)).attr("y2", y(t)).attr("stroke", "rgba(154,160,184,.12)");
-    svg.append("text").attr("x", m.l - 10).attr("y", y(t) + 4).attr("text-anchor", "end").attr("fill", "#9AA0B8").attr("font-size", 13).text(t); });
-  svg.append("text").attr("x", 2).attr("y", y(5.2) + 4).attr("text-anchor", "start").attr("fill", "#9AA0B8").attr("font-size", 12).text("darker ↑");
-  [1960, 1970, 1980, 1990, 2000, 2010, 2020].forEach(t => svg.append("text").attr("x", x(t)).attr("y", H - 12).attr("text-anchor", "middle").attr("fill", "#9AA0B8").attr("font-size", 13).text(t));
-  const EV = [[1958, "1958 · first outdoor-lighting ordinance in the world"], [1989, "1989 · lighting code: shielding, amber light, caps"], [2001, "2001 · first International Dark Sky City"]];
-  EV.forEach(([yr, t], k) => { svg.append("line").attr("x1", x(yr)).attr("x2", x(yr)).attr("y1", m.t - 40 + k * 18).attr("y2", H - m.b).attr("stroke", "#E9A93A").attr("stroke-width", 1.2).attr("stroke-dasharray", "3 4");
-    svg.append("text").attr("x", x(yr) + 6).attr("y", m.t - 44 + k * 18).attr("fill", "#E9A93A").attr("font-size", 13.5).text(t); });
-  svg.append("line").attr("x1", x(1989)).attr("x2", x(2003)).attr("y1", y(1.85)).attr("y2", y(1.85)).attr("stroke", "#E9A93A").attr("stroke-width", 3);
-  svg.append("text").attr("x", x(1989)).attr("y", y(1.85) - 8).attr("fill", "#cdd1e0").attr("font-size", 13).text("1989–2003: light grew 17%; 43% expected without the code");
-  yrs.forEach(r => { const g = svg.append("g").attr("transform", `translate(${x(r.Year)},${y(r.mag)})`);
-    g.append("circle").attr("r", 7).attr("fill", "#F4F1E8").attr("stroke", r.n < 10 ? "#E9A93A" : "none").attr("stroke-dasharray", "2 2");
-    g.append("text").attr("y", -16).attr("text-anchor", "middle").attr("fill", "#F4F1E8").attr("font-size", 15).text(r.mag.toFixed(2));
-    g.append("text").attr("y", 26).attr("text-anchor", "middle").attr("fill", "#9AA0B8").attr("font-size", 12).text(`${r.Year} · ${r.n} sites`); });
+  // A · the rules, as a plain timeline (no data axis)
+  const host = $("#flagChart");
+  {
+    const W = 1100, H = 190, x = d3.scaleLinear([1952, 2006], [40, 650]), Y = 70;
+    const svg = d3.select(host).append("svg").attr("class", "flagrules").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", "Flagstaff's lighting rules: 1958 searchlight ban, 1989 lighting code, 2001 first International Dark Sky City. From 1989 to 2003 its light grew 17 percent instead of the 43 percent expected without the code.");
+    svg.append("text").attr("x", 40).attr("y", 18).attr("class", "fl-h").text("SIX DECADES OF RULES");
+    svg.append("line").attr("x1", x(1950)).attr("x2", x(2010)).attr("y1", Y).attr("y2", Y).attr("stroke", "rgba(154,160,184,.45)").attr("stroke-width", 1.5);
+    const EV = [[1958, "Searchlights banned", "to protect Lowell Observatory"], [1989, "Lighting code", "shielded, warm, capped"], [2001, "Dark Sky City", "the first in the world"]];
+    EV.forEach(([yr, a1, a2]) => { const g = svg.append("g").attr("transform", `translate(${x(yr)},${Y})`);
+      g.append("circle").attr("r", 7).attr("fill", "#E9A93A");
+      g.append("text").attr("y", -18).attr("text-anchor", "middle").attr("class", "fl-yr").text(yr);
+      g.append("text").attr("y", 32).attr("text-anchor", "middle").attr("class", "fl-t").text(a1);
+      g.append("text").attr("y", 52).attr("text-anchor", "middle").attr("class", "fl-s").text(a2); });
+    // what the 1989 code did: light growth 1989–2003, actual vs expected
+    const bx = 720, bw = d3.scaleLinear([0, 45], [0, 340]);
+    svg.append("text").attr("x", bx).attr("y", 18).attr("class", "fl-h").text("DID IT WORK? NEW LIGHT, 1989–2003");
+    [["With the code", 17, "#E9A93A", "+17%"], ["Expected without it", 43, "none", "+43%"]].forEach(([lab, v, fill, t], i) => {
+      const yy = 48 + i * 52;
+      svg.append("text").attr("x", bx).attr("y", yy - 8).attr("class", "fl-s").text(lab);
+      svg.append("rect").attr("x", bx).attr("y", yy).attr("width", bw(v)).attr("height", 20).attr("fill", fill === "none" ? "rgba(154,160,184,.12)" : fill).attr("stroke", fill === "none" ? "#9AA0B8" : "none").attr("stroke-dasharray", fill === "none" ? "4 3" : null);
+      svg.append("text").attr("x", bx + bw(v) + 10).attr("y", yy + 16).attr("class", "fl-v").text(t); });
+  }
+  // B · the data, in stars: Flagstaff's measured years vs the four big downtowns
+  {
+    const W = 1100, rowH = 58, top = 46, rows = yrs.length, H = top + (rows + 1) * rowH + 40, L = 250;
+    const x = d3.scaleLinear([0, 620], [L, W - 70]);
+    const svg = d3.select(host).append("svg").attr("class", "flagstars").attr("viewBox", `0 0 ${W} ${H}`).attr("role", "img")
+      .attr("aria-label", `Stars visible in downtown Flagstaff: ${yrs.map(r => `${r.Year} about ${nStars(r.mag)}`).join(", ")}. Downtown New York, Chicago, Los Angeles and Phoenix: about ${nStars(lo)} to ${nStars(hi)}.`);
+    svg.append("text").attr("x", 0).attr("y", 18).attr("class", "fl-h").text("STARS YOU CAN SEE DOWNTOWN");
+    yrs.forEach((r, i) => { const yy = top + i * rowH, v = starsVisible(sky, r.mag);
+      svg.append("text").attr("x", L - 16).attr("y", yy + 24).attr("text-anchor", "end").attr("class", "fl-t").text(`Flagstaff ${r.Year}`);
+      svg.append("rect").attr("x", x(0)).attr("y", yy + 6).attr("width", x(v) - x(0)).attr("height", 26).attr("fill", "#F4F1E8").attr("opacity", 0.92);
+      svg.append("text").attr("x", x(v) + 12).attr("y", yy + 26).attr("class", "fl-v").text(`≈ ${nStars(r.mag)}`); });
+    const yy = top + rows * rowH + 10, v0 = starsVisible(sky, lo), v1 = starsVisible(sky, hi);
+    svg.append("text").attr("x", L - 16).attr("y", yy + 18).attr("text-anchor", "end").attr("class", "fl-t").text("Big-city downtowns");
+    svg.append("text").attr("x", L - 16).attr("y", yy + 38).attr("text-anchor", "end").attr("class", "fl-s").text("NY · Chicago · LA · Phoenix");
+    svg.append("rect").attr("x", x(0)).attr("y", yy + 6).attr("width", x(v1) - x(0)).attr("height", 26).attr("fill", "rgba(154,160,184,.35)");
+    svg.append("text").attr("x", x(v1) + 12).attr("y", yy + 26).attr("class", "fl-v fl-mute").text(`≈ ${nStars(lo)}–${nStars(hi)}`);
+    const f0 = starsVisible(sky, yrs[0].mag), f1 = starsVisible(sky, yrs[yrs.length - 1].mag);
+    svg.append("text").attr("x", W - 4).attr("y", top + (rows - 1) * rowH + 26).attr("text-anchor", "end").attr("class", "fl-call")
+      .text(`${Math.round((1 - f1 / f0) * 100)}% fewer stars since ${yrs[0].Year}`);
+  }
 }
 
 /* ---------- 12 · PROPOSALS PER CITY ---------- */
@@ -566,9 +588,33 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
   const WHITE = [214, 226, 255], WARM = [255, 190, 110], AMB = [233, 169, 58];
   const SC = {
     towers: { sky: c => c, lights: [1, 0.12] },
-    screens: { sky: c => c, lights: [0.7, 0.4], fx(ctx, dpr, W, H, g, a) { for (const f of [0.16, 0.46, 0.74]) { const x = W * f, y = g - H * 0.2, bw = W * 0.12, bh = H * 0.07;
-      if (!a) { const gl = ctx.createRadialGradient(dpr * (x + bw / 2), dpr * (y + bh / 2), 0, dpr * (x + bw / 2), dpr * (y + bh / 2), dpr * bw * 1.4); gl.addColorStop(0, "rgba(200,220,255,.35)"); gl.addColorStop(1, "rgba(200,220,255,0)"); ctx.fillStyle = gl; ctx.fillRect(dpr * (x - bw), dpr * (y - bw), dpr * bw * 3, dpr * bw * 3); }
-      ctx.fillStyle = a ? "rgba(233,169,58,.25)" : "rgba(225,235,255,.95)"; ctx.fillRect(dpr * x, dpr * y, dpr * bw, dpr * bh); } } },
+    screens: { sky: c => c, lights: [0.7, 0.4], fx(ctx, dpr, W, H, g, a) {
+      const sign = (txt, x, y, size, col, opt = {}) => { ctx.save(); ctx.font = `${opt.w || 700} ${size * dpr}px ${opt.f || "Questrial, Arial, sans-serif"}`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+        if (opt.legs) { ctx.strokeStyle = "rgba(40,44,70,.95)"; ctx.lineWidth = dpr * 1.5; const tw = ctx.measureText(txt).width / dpr;
+          for (let i = 0; i <= 4; i++) { const lx = x - tw / 2 + tw * i / 4; ctx.beginPath(); ctx.moveTo(dpr * lx, dpr * (y + 2)); ctx.lineTo(dpr * lx, dpr * (y + opt.legs)); ctx.stroke(); }
+          ctx.beginPath(); ctx.moveTo(dpr * (x - tw / 2), dpr * (y + opt.legs * 0.45)); ctx.lineTo(dpr * (x + tw / 2), dpr * (y + opt.legs * 0.45)); ctx.stroke(); }
+        if (a) { ctx.fillStyle = "rgba(60,64,90,.9)"; } else { ctx.shadowColor = col; ctx.shadowBlur = dpr * size * 0.9; ctx.fillStyle = col; }
+        ctx.fillText(txt, dpr * x, dpr * y); if (!a) { ctx.shadowBlur = dpr * size * 0.3; ctx.fillText(txt, dpr * x, dpr * y); } ctx.restore(); };
+      // each sign stands on its own building, so nothing floats
+      const block = (x, top, bw, seed) => { ctx.fillStyle = "#0b0e1e"; ctx.fillRect(dpr * x, dpr * top, dpr * bw, dpr * (g - top));
+        for (let r = 0; r < 40; r++) for (let c = 0; c < 6; c++) { const wy = top + 10 + r * 11; if (wy > g - 8) break;
+          if (((r * 5 + c * 3 + seed) % 4) === 0 || (a && ((r + c + seed) % 3))) continue;
+          ctx.fillStyle = "rgba(255,214,140,.8)"; ctx.fillRect(dpr * (x + 5 + c * (bw - 10) / 6), dpr * wy, dpr * 2.2, dpr * 3.2); } };
+      { const bw = W * 0.13, x = W * 0.2 - bw / 2, top = g - H * 0.36; block(x, top, bw, 1);
+        sign("HOTEL", W * 0.2, top - H * 0.055, H * 0.07, "#ff3b3b", { legs: H * 0.055 }); }
+      { const bw = W * 0.11, x = W * 0.86 - bw / 2, top = g - H * 0.27; block(x, top, bw, 2);
+        sign("STUDIOS", W * 0.86, top - H * 0.045, H * 0.045, "#ff4f6d", { legs: H * 0.045 }); }
+      // theatre: vertical blade sign + marquee with bulbs
+      { const x = W * 0.47, top = g - H * 0.44, bw = W * 0.032, bh = H * 0.27;
+        ctx.fillStyle = a ? "rgba(20,22,40,.95)" : "rgba(30,20,40,.95)"; ctx.fillRect(dpr * (x - bw / 2), dpr * top, dpr * bw, dpr * bh);
+        "THEATRE".split("").forEach((ch, i) => sign(ch, x, top + bh * (i + 0.85) / 7.2, H * 0.03, "#ffd36b"));
+        const mx = x - W * 0.07, my = top + bh, mw = W * 0.14, mh = H * 0.05;
+        ctx.fillStyle = a ? "rgba(20,22,40,.95)" : "rgba(255,245,220,.92)"; if (!a) { ctx.shadowColor = "#ffe6a8"; ctx.shadowBlur = dpr * 30; }
+        ctx.fillRect(dpr * mx, dpr * my, dpr * mw, dpr * mh); ctx.shadowBlur = 0;
+        ctx.fillStyle = a ? "rgba(60,64,90,.9)" : "#1a1030"; ctx.font = `700 ${H * 0.028 * dpr}px Questrial, Arial, sans-serif`; ctx.textAlign = "center"; ctx.fillText("TONIGHT · 8 PM", dpr * (mx + mw / 2), dpr * (my + mh * 0.68)); ctx.textAlign = "left";
+        for (let i = 0; i <= 22; i++) { const bx = mx + mw * i / 22; for (const by of [my - 3, my + mh + 3]) { ctx.beginPath(); ctx.arc(dpr * bx, dpr * by, dpr * 1.6, 0, 7); ctx.fillStyle = a ? "rgba(70,74,100,.9)" : "#fff1c2"; ctx.fill(); } } }
+      sign("DINER", W * 0.08, g - H * 0.12, H * 0.045, "#3bd0ff");
+      if (a) { ctx.font = `${12 * dpr}px Michroma`; ctx.fillStyle = "#F4F1E8"; ctx.textAlign = "right"; ctx.fillText("signs off after midnight", dpr * (W - 12), dpr * (H - 14)); ctx.textAlign = "left"; } } },
     blinds: { sky: c => c, lights: [0.95, 0.3] },
     floodlights: { sky: c => c, lights: [0.5, 0.4], fx(ctx, dpr, W, H, g, a) { for (const f of [0.08, 0.3, 0.7, 0.92]) lamp(ctx, dpr, W * f, g - H * 0.22, g, a ? "cutoff" : "up", a ? WARM : WHITE, 0.9); } },
     lakefront: { sky: c => c, lights: [0.8, 0.3], ground: 0.74, reflect: true, fx(ctx, dpr, W, H, g, a) { if (!a) for (const f of [0.22, 0.48, 0.7]) lamp(ctx, dpr, W * f, g - 2, g, "up", WHITE, 0.8); } },
@@ -578,7 +624,7 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
       if (!a) for (const [dx, ang] of [[-0.05, -0.35], [0.05, 0.25]]) { ctx.save(); ctx.translate(dpr * (x + W * dx), dpr * y); ctx.rotate(ang); const b = ctx.createLinearGradient(0, 0, 0, -dpr * H); b.addColorStop(0, "rgba(230,238,255,.5)"); b.addColorStop(1, "rgba(230,238,255,0)"); ctx.fillStyle = b; ctx.beginPath(); ctx.moveTo(-dpr * 2, 0); ctx.lineTo(dpr * 2, 0); ctx.lineTo(dpr * 14, -dpr * H); ctx.lineTo(-dpr * 14, -dpr * H); ctx.fill(); ctx.restore(); } } },
     lots: { sky: () => "suburb", lights: [0.5, 0.3], fx(ctx, dpr, W, H, g, a) { for (const f of [0.2, 0.45, 0.7, 0.92]) lamp(ctx, dpr, W * f, g - H * 0.3, g, a ? "cutoff" : "glare", a ? AMB : WHITE, 1); } },
     timers: { sky: () => "desert", lights: [0.1, 0.05], fx(ctx, dpr, W, H, g, a) { for (const f of [0.15, 0.4, 0.65]) lamp(ctx, dpr, W * f, g - H * 0.32, g, a ? "off" : "glare", WHITE, 1);
-      if (a) { ctx.font = `${12 * dpr}px Michroma`; ctx.fillStyle = "#F4F1E8"; ctx.textAlign = "right"; ctx.fillText("2 AM", dpr * (W - 10), dpr * 20); ctx.textAlign = "left"; } } },
+} },
   };
   // [scene, title, lever, text, city used in the picture]. Every measure applies to all four cities.
   const MEASURES = [
@@ -606,16 +652,61 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
   const GROUPS = [["Intensity", ["towers", "screens", "lakefront", "lots", "timers"]], ["Direction", ["stadium", "blinds", "floodlights"]], ["Color", ["homes"]]];
   const btns = $("#propBtns"), cb = $("#propBefore"), ca = $("#propAfter"), stage = $("#propBA"), dv = $("#propDiv"), txt = $("#propText");
   btns.innerHTML = GROUPS.map(([g, keys]) => `<div class="pgrp"><span>${g}</span>${keys.map(k => `<button class="btn" data-k="${k}">${SHORT[k]}</button>`).join("")}</div>`).join("");
-  let cur = "towers", split = 0.5;
-  const setSplit = v => { split = Math.max(0, Math.min(1, v)); ca.style.clipPath = `inset(0 0 0 ${split * 100}%)`; dv.style.left = `${split * 100}%`; };
-  const draw = () => { const [, , , , city] = MEASURES.find(mm => mm[0] === cur); scene(cb, city, cur, false); scene(ca, city, cur, true); };
+  let cur = "towers", split = 0.5, timer = null, raf = null;
+  const clock = $("#propClock");
+  const setSplit = v => { split = Math.max(0, Math.min(1, v)); if (!stage.classList.contains("anim")) ca.style.clipPath = `inset(0 0 0 ${split * 100}%)`; dv.style.left = `${split * 100}%`; };
+  const stopAnim = () => { clearInterval(timer); timer = null; cancelAnimationFrame(raf); raf = null; stage.classList.remove("anim"); clock.classList.remove("small"); ca.style.opacity = ""; ca.style.clipPath = `inset(0 0 0 ${split * 100}%)`; clock.textContent = ""; };
+  // timers: no slider; the scene switches by itself between 8 PM (lit) and 2 AM (timers off, darker sky)
+  function runTimers(city) {
+    scene(cb, city, "timers", false); scene(ca, city, "timers", true);
+    stage.classList.add("anim"); ca.style.clipPath = "none";
+    let night = false; const tick = () => { night = !night; ca.style.opacity = night ? 1 : 0; clock.textContent = night ? "2 AM" : "8 PM"; };
+    night = true; tick(); timer = setInterval(tick, 2600);
+  }
+  // blinds: no slider; close-up of one tower whose blinds lower by themselves at night, then reopen
+  function runBlinds() {
+    const s0 = drawSky(cb, sky, { limit: 3.0, center: [84, 14], fov: 60, lines: true, only: ["Ori", "Tau"], starScale: 0.8 }); if (!s0) return;
+    const { ctx, dpr, w, h } = s0, W = w / dpr, H = h / dpr;
+    const bg = document.createElement("canvas"); bg.width = w; bg.height = h; bg.getContext("2d").drawImage(cb, 0, 0);
+    stage.classList.add("anim"); clock.classList.add("small"); ca.style.opacity = 0; ca.style.clipPath = "none";
+    const bx = W * 0.3, bw = W * 0.4, by = H * 0.14, cols = 8, rows = 9, gx = bw / cols, gy = (H - by) / rows;
+    const t0 = performance.now(), CYCLE = 7000;
+    const frame = now => {
+      const t = ((now - t0) % CYCLE) / CYCLE;   // 0–.15 open · .15–.45 closing · .45–.8 closed · .8–1 reopening
+      const p = t < 0.15 ? 0 : t < 0.45 ? (t - 0.15) / 0.3 : t < 0.8 ? 1 : 1 - (t - 0.8) / 0.2;
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(bg, 0, 0);
+      // light spilling into the sky above the tower
+      const gl = ctx.createRadialGradient(dpr * (bx + bw / 2), dpr * by, 0, dpr * (bx + bw / 2), dpr * by, dpr * bw * 1.1);
+      gl.addColorStop(0, `rgba(255,214,150,${0.45 * (1 - p)})`); gl.addColorStop(1, "rgba(255,214,150,0)"); ctx.fillStyle = gl; ctx.fillRect(0, 0, w, h);
+      // neighbours, dark
+      ctx.fillStyle = "#0d1022"; ctx.fillRect(0, dpr * H * 0.42, dpr * W * 0.24, h); ctx.fillRect(dpr * W * 0.76, dpr * H * 0.3, w, h);
+      // the tower
+      ctx.fillStyle = "#151933"; ctx.fillRect(dpr * bx, dpr * by, dpr * bw, h);
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const x = bx + c * gx + gx * 0.15, y = by + r * gy + gy * 0.18, ww = gx * 0.7, hh = gy * 0.6;
+        const lit = ((r * 7 + c * 3) % 5) !== 0;
+        ctx.fillStyle = lit ? "#ffd98a" : "#2a2f4d"; if (lit) { ctx.shadowColor = "#ffcf7a"; ctx.shadowBlur = dpr * 14 * (1 - p); }
+        ctx.fillRect(dpr * x, dpr * y, dpr * ww, dpr * hh); ctx.shadowBlur = 0;
+        if (lit && p > 0) { const bh = hh * p; ctx.fillStyle = "#6b6380"; ctx.fillRect(dpr * x, dpr * y, dpr * ww, dpr * bh);
+          ctx.fillStyle = "rgba(255,217,138,.9)"; ctx.fillRect(dpr * x, dpr * (y + bh), dpr * ww, dpr * Math.min(1.2, hh - bh));
+          ctx.strokeStyle = "rgba(20,18,40,.55)"; ctx.lineWidth = dpr; for (let k = 3; k < bh; k += 4) { ctx.beginPath(); ctx.moveTo(dpr * x, dpr * (y + k)); ctx.lineTo(dpr * (x + ww), dpr * (y + k)); ctx.stroke(); } }
+      }
+      clock.textContent = p > 0.5 ? "blinds closed" : "blinds open";
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  }
+  const draw = () => { const [, , , , city] = MEASURES.find(mm => mm[0] === cur); stopAnim();
+    if (cur === "timers") return runTimers(city); if (cur === "blinds") return runBlinds();
+    scene(cb, city, cur, false); scene(ca, city, cur, true); };
   const pick = k => { cur = k; const [, title, lever, text, city] = MEASURES.find(mm => mm[0] === k);
     btns.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k));
-    txt.innerHTML = `<div class="tag">${lever}</div><h3>${title}</h3><p>${text}</p><p class="shown">Pictured: ${city}. Applies to all four cities.</p>`;
+    const how = k === "timers" ? "It switches by itself between 8 PM and 2 AM." : k === "blinds" ? "Watch the blinds close by themselves." : "Drag the line to compare.";
+    txt.innerHTML = `<div class="tag">${lever}</div><h3>${title}</h3><p>${text}</p><p class="shown">${how} Pictured: ${city}. Applies to all four cities.</p>`;
     later(draw); };
   btns.onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); };
-  const fromEvent = e => { const r = stage.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); };
-  stage.addEventListener("pointerdown", e => { stage.setPointerCapture(e.pointerId); fromEvent(e); stage.onpointermove = fromEvent; });
+  const fromEvent = e => { if (stage.classList.contains("anim")) return; const r = stage.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); };
+  stage.addEventListener("pointerdown", e => { if (stage.classList.contains("anim")) return; stage.setPointerCapture(e.pointerId); fromEvent(e); stage.onpointermove = fromEvent; });
   stage.addEventListener("pointerup", () => { stage.onpointermove = null; });
   stage.addEventListener("keydown", e => { if (e.key === "ArrowLeft") setSplit(split - 0.05); if (e.key === "ArrowRight") setSplit(split + 0.05); });
   setSplit(0.5); pick(cur); redraws.push(draw);
