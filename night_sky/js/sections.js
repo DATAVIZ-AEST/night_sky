@@ -649,9 +649,9 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
   }
   // one measure at a time: buttons grouped by lever, one large scene, a line to drag between before and after
   const SHORT = { towers: "Towers", screens: "Billboards", lakefront: "Waterfronts", lots: "Malls", timers: "Timers", stadium: "Stadiums", blinds: "Blinds", floodlights: "Industry", homes: "Homes" };
-  const GROUPS = [["Intensity", ["towers", "screens", "lakefront", "lots", "timers"]], ["Direction", ["stadium", "blinds", "floodlights"]], ["Color", ["homes"]]];
+  const GROUPS = [["Intensity", ["towers", "screens", "lakefront", "timers"]], ["Direction", ["stadium", "blinds", "floodlights"]], ["Color", ["homes"]]];
   const btns = $("#propBtns"), cb = $("#propBefore"), ca = $("#propAfter"), stage = $("#propBA"), dv = $("#propDiv"), txt = $("#propText");
-  btns.innerHTML = GROUPS.map(([g, keys]) => `<div class="pgrp"><span>${g}</span>${keys.map(k => `<button class="btn" data-k="${k}">${SHORT[k]}</button>`).join("")}</div>`).join("");
+  btns.innerHTML = GROUPS.map(([g, keys]) => `<div class="pgrp" data-g="${g}"><span>${g}</span>${keys.map(k => `<button class="btn" data-k="${k}">${SHORT[k]}</button>`).join("")}</div>`).join("");
   let cur = "towers", split = 0.5, timer = null, raf = null;
   const clock = $("#propClock");
   const setSplit = v => { split = Math.max(0, Math.min(1, v)); if (!stage.classList.contains("anim")) ca.style.clipPath = `inset(0 0 0 ${split * 100}%)`; dv.style.left = `${split * 100}%`; };
@@ -704,6 +704,13 @@ function lamp(ctx, dpr, x, top, ground, mode, col, a = 1) {
     const how = k === "timers" ? "It switches by itself between 8 PM and 2 AM." : k === "blinds" ? "Watch the blinds close by themselves." : "Drag the line to compare.";
     txt.innerHTML = `<div class="tag">${lever}</div><h3>${title}</h3><p>${text}</p><p class="shown">${how} Pictured: ${city}. Applies to all four cities.</p>`;
     later(draw); };
+  // mockup: the lever boxes of step 1 filter the measures of step 2
+  // the lever boxes of step 1 filter the measures of step 2 (click the same lever again to see all)
+  let lever = null;
+  const showLever = g => { lever = g; document.querySelectorAll(".solctl .ctl").forEach(c => c.classList.toggle("lev", c.dataset.g === g));
+    btns.querySelectorAll(".pgrp").forEach(p => p.style.display = (!g || p.dataset.g === g) ? "" : "none");
+    const first = GROUPS.find(([gg]) => gg === g); if (first && !first[1].includes(cur)) pick(first[1][0]); };
+  document.querySelectorAll(".solctl .ctl").forEach(c => c.addEventListener("click", e => { if (e.target.closest("input")) { if (lever !== c.dataset.g) showLever(c.dataset.g); return; } showLever(lever === c.dataset.g ? null : c.dataset.g); }));
   btns.onclick = e => { const b = e.target.closest("button"); if (b) pick(b.dataset.k); };
   const fromEvent = e => { if (stage.classList.contains("anim")) return; const r = stage.getBoundingClientRect(); setSplit((e.clientX - r.left) / r.width); };
   stage.addEventListener("pointerdown", e => { if (stage.classList.contains("anim")) return; stage.setPointerCapture(e.pointerId); fromEvent(e); stage.onpointermove = fromEvent; });

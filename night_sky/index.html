@@ -97,16 +97,7 @@
   </div>
 </section>
 
-<!-- 3 · NOT EVERY PLACE IS EQUAL -->
-<section class="band" id="types">
-  <div class="wrap">
-    <div class="kicker">Urban · suburban · rural</div>
-    <h2>Not every place is equal</h2>
-    <p class="lede" style="margin-top:18px">We don’t draw the lines ourselves. HUD’s Urbanization Perceptions Small Area Index classifies every census tract by how its residents describe it (urban, suburban or rural), from the 2017 American Housing Survey. Each observation takes the category of its tract.</p>
-    <div class="types" id="typeSkies"></div>
-    <p class="note" style="margin-top:14px">Skies drawn at each type’s 2010 average (all four metros, within 100 km). The index reflects how people perceive their area, not a density cutoff.</p>
-  </div>
-</section>
+
 
 <!-- 04 · HOW FAR -->
 <section class="band lab" id="howfar">
@@ -125,6 +116,37 @@
         <p class="note" style="margin-top:18px">Arms are placed like a map (north up); each one averages every report at that distance around the city, in all directions, not along one road. Arm colour = average sky in each band (0–10, 10–25, 25–50, 50–100, 100–150 km), site averages, all years. Dots = stars visible at that sky, from the star catalog. The arm stops at the middle of the first band that reaches 3.5. Dashed = fewer than 10 sites.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- 06 · FURTHER FROM THE CITY -->
+<section class="band lab" id="further">
+  <div class="wrap">
+    <div class="kicker">Q1 + Q3 · The drive out, in people’s own words</div>
+    <h2>Further from the city</h2>
+    <div class="menu" id="furtherMenu"></div>
+  </div>
+  <div class="furtherstage">
+    <canvas id="furtherSky" aria-label="Sky at the chosen distance from the city"></canvas>
+    <div class="readout" id="furtherRead"></div>
+    <blockquote class="quote" id="furtherQuote"></blockquote>
+  </div>
+  <div class="wrap">
+    <div class="slider"><button class="btn" id="furtherPlay">▶ Drive out</button>
+      <input type="range" id="furtherRange" min="0" max="150" step="1" value="0" aria-label="Distance from the city center, km">
+      <div class="ticks"><span>0 km</span><span>10</span><span>25</span><span>50</span><span>100</span><span>150 km</span></div></div>
+    <p class="note">Sky = average of each distance band (site averages, all years). Quotes: real Globe at Night comments from clear nights, nearest to the chosen distance.</p>
+  </div>
+</section>
+
+<!-- 3 · NOT EVERY PLACE IS EQUAL -->
+<section class="band" id="types">
+  <div class="wrap">
+    <div class="kicker">Urban · suburban · rural</div>
+    <h2>Not every place is equal</h2>
+    <p class="lede" style="margin-top:18px">Distance is not the whole story: 100–150 km from New York you can still be in a city like Philadelphia. So we also look at the kind of place. We don’t draw the lines ourselves. HUD’s Urbanization Perceptions Small Area Index classifies every census tract by how its residents describe it (urban, suburban or rural), from the 2017 American Housing Survey. Each observation takes the category of its tract.</p>
+    <div class="types" id="typeSkies"></div>
+    <p class="note" style="margin-top:14px">Skies drawn at each type’s 2010 average (all four metros, within 100 km). The index reflects how people perceive their area, not a density cutoff.</p>
   </div>
 </section>
 
@@ -158,25 +180,7 @@
   </div>
 </section>
 
-<!-- 06 · FURTHER FROM THE CITY -->
-<section class="band lab" id="further">
-  <div class="wrap">
-    <div class="kicker">Q1 + Q3 · The drive out, in people’s own words</div>
-    <h2>Further from the city</h2>
-    <div class="menu" id="furtherMenu"></div>
-  </div>
-  <div class="furtherstage">
-    <canvas id="furtherSky" aria-label="Sky at the chosen distance from the city"></canvas>
-    <div class="readout" id="furtherRead"></div>
-    <blockquote class="quote" id="furtherQuote"></blockquote>
-  </div>
-  <div class="wrap">
-    <div class="slider"><button class="btn" id="furtherPlay">▶ Drive out</button>
-      <input type="range" id="furtherRange" min="0" max="150" step="1" value="0" aria-label="Distance from the city center, km">
-      <div class="ticks"><span>0 km</span><span>10</span><span>25</span><span>50</span><span>100</span><span>150 km</span></div></div>
-    <p class="note">Sky = average of each distance band (site averages, all years). Quotes: real Globe at Night comments from clear nights, nearest to the chosen distance.</p>
-  </div>
-</section>
+
 
 <!-- 07 · WHAT YOU WANT TO SEE -->
 <section class="band lab" id="see">
@@ -210,45 +214,28 @@
 <section class="band lab" id="solutions">
   <div class="wrap">
     <div class="kicker">Q5 · What can be done?</div>
-    <h2>Three ways to give the sky back</h2>
+    <h2>Three ways to give the sky back</h2><div class="kicker" style="margin-top:18px">Step 1 · Play with the three levers on one street</div>
     <div class="sol">
       <canvas id="solCanvas" aria-label="A street with three lamps; the sky above changes with the light"></canvas>
       <div class="solctl">
-        <div class="ctl"><h3>1 · Color</h3><p>Warmer light scatters less in the sky.</p>
+        <div class="ctl" data-g="Color"><h3>1 · Color</h3><p>Warmer light scatters less in the sky.</p>
           <input type="range" id="solK" min="2200" max="5000" step="100" value="4000" aria-label="Colour temperature"><div class="val" id="solKv"></div></div>
-        <div class="ctl"><h3>2 · Direction</h3><p>Light only the ground.</p>
+        <div class="ctl" data-g="Direction"><h3>2 · Direction</h3><p>Light only the ground.</p>
           <div class="seg" id="solDir"><button data-v="1">Unshielded</button><button data-v="0.45">Partly</button><button data-v="0.12">Full cutoff</button></div></div>
-        <div class="ctl"><h3>3 · Intensity</h3><p>Dim it, or switch it off when no one is there.</p>
+        <div class="ctl" data-g="Intensity"><h3>3 · Intensity</h3><p>Dim it, or switch it off when no one is there.</p>
           <input type="range" id="solI" min="0" max="100" step="1" value="100" aria-label="Intensity"><div class="val" id="solIv"></div></div>
         <div class="solread" id="solRead"></div>
         <div class="solflag" id="solFlag" hidden>Lights off. One city wrote this into law → <a href="#flagstaff">Flagstaff</a></div>
       </div>
     </div>
     <p class="note">Illustrative model, not measured: the sky responds to how much light goes up, and how blue it is. Health guidance: ≤3000K (American Medical Association, 2016). Shielding: DarkSky International.</p>
-  </div>
-</section>
-
-<!-- 11 · FLAGSTAFF -->
-<section class="band lab" id="flagstaff">
-  <div class="wrap">
-    <div class="kicker">Q5 · A city that pushed back</div>
-    <h2>Flagstaff kept its stars. Keeping them is harder.</h2>
-    <p class="lede">In 1958 Flagstaff banned searchlights to protect Lowell Observatory. Six decades of lighting rules later, its downtown still has a sky that New York, Chicago, Los Angeles and Phoenix lose within 10 km of their centers. But its sky is slowly brightening too.</p>
-    <figure class="flagsky"><canvas id="flagSky"></canvas><figcaption id="flagSkyCap"></figcaption></figure>
-    <div id="flagChart" class="flagchart"></div>
-    <p class="note">Flagstaff: the Globe at Night years with enough downtown reports. Big cities: downtown New York, Chicago, Los Angeles and Phoenix. Flagstaff is a small city (~77,000 people) next to a national forest, not a Manhattan: rules slow the loss; they don’t stop it. Sources: City of Flagstaff; Luginbuhl et al. (2009); DarkSky International.</p>
-  </div>
-</section>
-
-<!-- 12 · PROPOSALS (for all four cities; what cities already did sits behind them) -->
-<section class="band lab" id="proposals">
-  <div class="wrap">
+  <div class="merged">
     <div class="fliphead" style="align-items:flex-end">
-      <div><h2 id="propTitle">What every city could do</h2></div>
+      <div><div class="kicker">Step 2 · How every city could apply them</div><h3 id="propTitle" class="h3big">Pick a lever above to filter, then a measure</h3></div>
       <button class="btn" id="propSwap">What cities already did ↻</button>
     </div>
     <div id="propFront">
-      <p class="lede">These measures apply to all four cities we studied. Each picture uses one city as an example, but none is specific to it: a plan for one city would need more local data than we have. Pick a measure to see it before and after.</p>
+      <p class="lede">Each measure uses one city as an example; all apply to the four cities.</p>
       <div class="pbtns" id="propBtns"></div>
       <div class="psol">
         <div class="pba" id="propBA" tabindex="0" aria-label="Before and after. Drag, or use the arrow keys, to compare.">
@@ -265,8 +252,25 @@
       <div id="ledChart"></div>
       <p class="note">LEDs save energy, but bright white LEDs scatter more blue light into the sky. And streetlights are only part of the picture: in Tucson they were about 13% of the light seen from space after midnight; signs, buildings and homes made the rest (Kyba et al. 2021). Sources: LA Bureau of Street Lighting; NYC Mayor’s Office (2013), amNY (2017); City of Chicago (2017, 2022); City of Phoenix via Patch (2020).</p>
     </div>
+  </div></div>
+</section>
+
+<!-- 11 · FLAGSTAFF -->
+<section class="band lab" id="flagstaff">
+  <div class="wrap">
+    <div class="kicker">Q5 · A city that pushed back</div>
+    <h2>Flagstaff kept its stars. Keeping them is harder.</h2>
+    <p class="lede">In 1958 Flagstaff banned searchlights to protect Lowell Observatory. Six decades of lighting rules later, its downtown still has a sky that New York, Chicago, Los Angeles and Phoenix lose within 10 km of their centers. But its sky is slowly brightening too.</p>
+    <figure class="flagsky"><canvas id="flagSky"></canvas><figcaption id="flagSkyCap"></figcaption></figure>
+    <div id="flagChart" class="flagchart"></div>
+    <p class="note">Flagstaff: the Globe at Night years with enough downtown reports. Big cities: downtown New York, Chicago, Los Angeles and Phoenix. Flagstaff is a small city (~77,000 people) next to a national forest, not a Manhattan: rules slow the loss; they don’t stop it. Sources: City of Flagstaff; Luginbuhl et al. (2009); DarkSky International.</p>
   </div>
 </section>
+
+
+
+<!-- 12 · PROPOSALS (for all four cities; what cities already did sits behind them) -->
+
 
 <!-- 13 · CLOSING -->
 <section class="closing" id="closing" aria-label="Closing">
@@ -318,5 +322,6 @@
 <script type="module" src="js/sections.js"></script>
 <script type="module" src="js/history.js"></script>
 <script type="module" src="js/closing.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>
